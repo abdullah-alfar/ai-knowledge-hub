@@ -1,0 +1,164 @@
+{
+  "index": {
+    "model": "nomic-embed-text",
+    "dimensions": 768,
+    "count": 6,
+    "documents": [
+      {
+        "text": "HR policy: Employees receive 20 days of paid annual leave. Submit vacation requests to your manager at least two weeks before the planned absence.",
+        "id": "hr-leave"
+      },
+      {
+        "text": "HR policy: Remote work is permitted two days per week with manager approval. Record your work location in the employee portal.",
+        "id": "hr-remote"
+      },
+      {
+        "text": "IT support: To reset a forgotten password, open the company identity portal, choose Forgot password, and verify your identity with multi-factor authentication.",
+        "id": "it-password"
+      },
+      {
+        "text": "IT support: For remote access, install the company VPN client, sign in with your work account, and approve the multi-factor authentication prompt. Contact the help desk if the connection fails.",
+        "id": "it-vpn"
+      },
+      {
+        "text": "Database administration: Back up MariaDB daily using mariadb-dump. Store encrypted backups separately from the database server and regularly test restoration.",
+        "id": "db-backup"
+      },
+      {
+        "text": "Database administration: Investigate slow MariaDB queries using the slow query log and EXPLAIN. Review indexes and query execution plans before changing the database configuration.",
+        "id": "db-performance"
+      }
+    ],
+    "reused_documents": 0,
+    "metrics": {
+      "execution_ms": 142.11220599827357,
+      "similarity_ms": null,
+      "embedded_texts": 6,
+      "embedding": {
+        "execution_ms": 141.97525000054156,
+        "ollama_total_duration_ns": 137932631,
+        "ollama_load_duration_ns": 671010,
+        "ollama_prompt_eval_count": 216
+      }
+    }
+  },
+  "searches": [
+    {
+      "query": "How do I recover my account password?",
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "indexed_documents": 6,
+      "top_k": 3,
+      "min_similarity": -1.0,
+      "results": [
+        {
+          "text": "IT support: To reset a forgotten password, open the company identity portal, choose Forgot password, and verify your identity with multi-factor authentication.",
+          "id": "it-password",
+          "similarity": 0.7523481270112291,
+          "rank": 1
+        },
+        {
+          "text": "IT support: For remote access, install the company VPN client, sign in with your work account, and approve the multi-factor authentication prompt. Contact the help desk if the connection fails.",
+          "id": "it-vpn",
+          "similarity": 0.6348636460322427,
+          "rank": 2
+        },
+        {
+          "text": "Database administration: Back up MariaDB daily using mariadb-dump. Store encrypted backups separately from the database server and regularly test restoration.",
+          "id": "db-backup",
+          "similarity": 0.6118421454450982,
+          "rank": 3
+        }
+      ],
+      "metrics": {
+        "execution_ms": 18.474902000889415,
+        "similarity_ms": 2.0274480011721607,
+        "embedded_texts": 1,
+        "embedding": {
+          "execution_ms": 16.395767997892108,
+          "ollama_total_duration_ns": 15176471,
+          "ollama_load_duration_ns": 476368,
+          "ollama_prompt_eval_count": 14
+        }
+      }
+    },
+    {
+      "query": "How do I save a copy of the MariaDB database?",
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "indexed_documents": 6,
+      "top_k": 3,
+      "min_similarity": -1.0,
+      "results": [
+        {
+          "text": "Database administration: Back up MariaDB daily using mariadb-dump. Store encrypted backups separately from the database server and regularly test restoration.",
+          "id": "db-backup",
+          "similarity": 0.7842566011882784,
+          "rank": 1
+        },
+        {
+          "text": "Database administration: Investigate slow MariaDB queries using the slow query log and EXPLAIN. Review indexes and query execution plans before changing the database configuration.",
+          "id": "db-performance",
+          "similarity": 0.6476933390090096,
+          "rank": 2
+        },
+        {
+          "text": "IT support: To reset a forgotten password, open the company identity portal, choose Forgot password, and verify your identity with multi-factor authentication.",
+          "id": "it-password",
+          "similarity": 0.5378920659964274,
+          "rank": 3
+        }
+      ],
+      "metrics": {
+        "execution_ms": 19.55740599805722,
+        "similarity_ms": 2.6443339993420523,
+        "embedded_texts": 1,
+        "embedding": {
+          "execution_ms": 16.861091000464512,
+          "ollama_total_duration_ns": 15555507,
+          "ollama_load_duration_ns": 404170,
+          "ollama_prompt_eval_count": 18
+        }
+      }
+    },
+    {
+      "query": "How many vacation days do employees get?",
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "indexed_documents": 6,
+      "top_k": 3,
+      "min_similarity": -1.0,
+      "results": [
+        {
+          "text": "HR policy: Employees receive 20 days of paid annual leave. Submit vacation requests to your manager at least two weeks before the planned absence.",
+          "id": "hr-leave",
+          "similarity": 0.8357461778685279,
+          "rank": 1
+        },
+        {
+          "text": "HR policy: Remote work is permitted two days per week with manager approval. Record your work location in the employee portal.",
+          "id": "hr-remote",
+          "similarity": 0.7243624894846669,
+          "rank": 2
+        },
+        {
+          "text": "IT support: For remote access, install the company VPN client, sign in with your work account, and approve the multi-factor authentication prompt. Contact the help desk if the connection fails.",
+          "id": "it-vpn",
+          "similarity": 0.5205578679457747,
+          "rank": 3
+        }
+      ],
+      "metrics": {
+        "execution_ms": 18.49916100036353,
+        "similarity_ms": 2.503955998690799,
+        "embedded_texts": 1,
+        "embedding": {
+          "execution_ms": 15.947816998959752,
+          "ollama_total_duration_ns": 15011612,
+          "ollama_load_duration_ns": 354252,
+          "ollama_prompt_eval_count": 14
+        }
+      }
+    }
+  ]
+}

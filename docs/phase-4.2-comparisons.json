@@ -1,0 +1,38 @@
+[
+  {
+    "text_a": "How can I reset my password?",
+    "text_b": "I forgot my password and need to recover my account.",
+    "model": "nomic-embed-text",
+    "dimensions": 768,
+    "similarity": 0.7836122498935838,
+    "metrics": {
+      "execution_ms": 294.82243900201865,
+      "similarity_ms": 0.4706450017692987,
+      "embedded_texts": 2,
+      "embedding": {
+        "execution_ms": 294.30813699946157,
+        "ollama_total_duration_ns": 291096183,
+        "ollama_load_duration_ns": 257182768,
+        "ollama_prompt_eval_count": 30
+      }
+    }
+  },
+  {
+    "text_a": "How can I reset my password?",
+    "text_b": "Employees receive twenty days of annual leave.",
+    "model": "nomic-embed-text",
+    "dimensions": 768,
+    "similarity": 0.4528094697369733,
+    "metrics": {
+      "execution_ms": 32.64525499980664,
+      "similarity_ms": 0.41556599899195135,
+      "embedded_texts": 2,
+      "embedding": {
+        "execution_ms": 32.18700499928673,
+        "ollama_total_duration_ns": 30848644,
+        "ollama_load_duration_ns": 612570,
+        "ollama_prompt_eval_count": 27
+      }
+    }
+  }
+]

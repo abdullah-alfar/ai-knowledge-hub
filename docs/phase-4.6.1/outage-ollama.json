@@ -1,0 +1,16 @@
+{
+  "status": 200,
+  "body": {
+    "data": {
+      "id": 14,
+      "role": "assistant",
+      "content": "AI service returned HTTP 503.",
+      "status": "failed",
+      "model": null,
+      "prompt_version": null,
+      "metrics": null,
+      "sources": [],
+      "created_at": "2026-12-03T10:39:22.000000Z"
+    }
+  }
+}

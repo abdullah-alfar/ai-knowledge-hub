@@ -1,0 +1,80 @@
+{
+  "query": "How do I recover my account password?",
+  "model": "nomic-embed-text",
+  "dimensions": 768,
+  "indexed_documents": 6,
+  "top_k": 3,
+  "min_similarity": -1.0,
+  "exact": false,
+  "results": [
+    {
+      "id": "it-password",
+      "text": "IT support: To reset a forgotten password, open the company identity portal, choose Forgot password, and verify your identity with multi-factor authentication.",
+      "payload": {
+        "text": "IT support: To reset a forgotten password, open the company identity portal, choose Forgot password, and verify your identity with multi-factor authentication.",
+        "id": "it-password",
+        "metadata": {
+          "department": "IT",
+          "category": "support"
+        },
+        "content_hash": "12e34df9e775b8c37af48e1144009d61798b1435d075a7456ea4ed60b5d55fa5",
+        "embedding_model": "nomic-embed-text",
+        "dimensions": 768
+      },
+      "similarity": 0.75234854,
+      "rank": 1
+    },
+    {
+      "id": "it-vpn",
+      "text": "IT support: For remote access, install the company VPN client, sign in with your work account, and approve the multi-factor authentication prompt. Contact the help desk if the connection fails.",
+      "payload": {
+        "text": "IT support: For remote access, install the company VPN client, sign in with your work account, and approve the multi-factor authentication prompt. Contact the help desk if the connection fails.",
+        "id": "it-vpn",
+        "metadata": {
+          "department": "IT",
+          "category": "support"
+        },
+        "content_hash": "80815542ee3461e6de4e06b86a74115600bfb8142725e6b905839951acb85e0b",
+        "embedding_model": "nomic-embed-text",
+        "dimensions": 768
+      },
+      "similarity": 0.6348637,
+      "rank": 2
+    },
+    {
+      "id": "db-backup",
+      "text": "Database administration: Back up MariaDB daily using mariadb-dump. Store encrypted backups separately from the database server and regularly test restoration.",
+      "payload": {
+        "text": "Database administration: Back up MariaDB daily using mariadb-dump. Store encrypted backups separately from the database server and regularly test restoration.",
+        "id": "db-backup",
+        "metadata": {
+          "department": "Database",
+          "category": "administration"
+        },
+        "content_hash": "c605a2fcac1de23d381cae2754f0cc30b32a324c7297a8ece79018bb66656894",
+        "embedding_model": "nomic-embed-text",
+        "dimensions": 768
+      },
+      "similarity": 0.611842,
+      "rank": 3
+    }
+  ],
+  "metrics": {
+    "qdrant_ms": 12.365263999527087,
+    "embedded_texts": 1,
+    "embedding": {
+      "execution_ms": 16.775047999544768,
+      "ollama_total_duration_ns": 15751652,
+      "ollama_load_duration_ns": 528933,
+      "ollama_prompt_eval_count": 14
+    },
+    "probe_embedded_texts": 1,
+    "probe_embedding": {
+      "execution_ms": 17.699464999168413,
+      "ollama_total_duration_ns": 16522257,
+      "ollama_load_duration_ns": 637087,
+      "ollama_prompt_eval_count": 13
+    },
+    "execution_ms": 47.06127499957802
+  }
+}

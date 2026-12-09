@@ -1,0 +1,93 @@
+WITHOUT RAG: general model knowledge; not evidence about your policies
+{
+  "content": "The number of vacation days an employee receives can vary greatly depending on the company policy and the employee's location. Some companies offer unlimited vacation time, while others provide a set number of days off each year.",
+  "done_reason": "stop",
+  "model": "qwen2.5:3b",
+  "metrics": {
+    "execution_ms": 4350.512926999727,
+    "input_tokens": 28,
+    "output_tokens": 42,
+    "ollama_total_duration_ns": 4346794435,
+    "ollama_load_duration_ns": 571812,
+    "ollama_prompt_eval_duration_ns": 232336000,
+    "ollama_eval_duration_ns": 4106098000
+  }
+}
+WITH RAG: retrieved policy context and validated source identifiers
+{
+  "question": "How many vacation days do employees receive?",
+  "answer": "Employees receive twenty paid vacation days per year. [1]",
+  "status": "answered",
+  "sources": [
+    {
+      "source_id": 1,
+      "document_id": "my-policies",
+      "chunk_id": "0939d735-4cca-5c18-8437-146d65482674",
+      "filename": "policies.pdf",
+      "page_number": 2,
+      "similarity": 0.8605713,
+      "text": "HR leave policy: Employees receive twenty paid vacation days per year.\nRequest leave through the HR portal at least five working days in advance.\nManagers approve requests before travel bookings.\n",
+      "context_text": "HR leave policy: Employees receive twenty paid vacation days per year.\nRequest leave through the HR portal at least five working days in advance.\nManagers approve requests before travel bookings.\n",
+      "metadata": {
+        "department": "Training",
+        "category": "policy"
+      }
+    }
+  ],
+  "cited_source_ids": [
+    1
+  ],
+  "metrics": {
+    "retrieved_chunks": 1,
+    "selected_chunks": 1,
+    "excluded_chunks": 0,
+    "embedding_ms": 19.855951999488752,
+    "retrieval_ms": 12.50817999971332,
+    "generation_ms": 3219.6506149994093,
+    "execution_ms": 3274.8356539996166,
+    "input_tokens": 433,
+    "output_tokens": 24,
+    "retrieval": {
+      "qdrant_ms": 12.50817999971332,
+      "embedded_texts": 1,
+      "embedding": {
+        "execution_ms": 19.855951999488752,
+        "ollama_total_duration_ns": 18811613,
+        "ollama_load_duration_ns": 459557,
+        "ollama_prompt_eval_count": 14
+      },
+      "probe_embedded_texts": 1,
+      "probe_embedding": {
+        "execution_ms": 21.22158699967258,
+        "ollama_total_duration_ns": 20173634,
+        "ollama_load_duration_ns": 493769,
+        "ollama_prompt_eval_count": 13
+      },
+      "execution_ms": 53.842639999857056
+    },
+    "generation": {
+      "execution_ms": 3219.6506149994093,
+      "input_tokens": 433,
+      "output_tokens": 24,
+      "ollama_total_duration_ns": 3218702828,
+      "ollama_load_duration_ns": 629652,
+      "ollama_prompt_eval_duration_ns": 988636000,
+      "ollama_eval_duration_ns": 2221973000
+    }
+  },
+  "token_budget": {
+    "counting_method": "UTF-8 byte estimate; not model tokenizer counts",
+    "context_window": 8192,
+    "reserved_output_tokens": 500,
+    "requested_context_tokens": 2000,
+    "effective_context_tokens": 2000,
+    "estimated_base_prompt_tokens": 1986,
+    "estimated_context_tokens": 442,
+    "estimated_input_tokens": 2428,
+    "estimated_total_tokens": 2928,
+    "template_safety_tokens": 256
+  },
+  "prompt_version": "grounded-policy-qa@1.0.2",
+  "error": null,
+  "generated_output": "{\"status\": \"answered\", \"answer\": \"Employees receive twenty paid vacation days per year. [1]\"}"
+}

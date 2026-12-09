@@ -1,0 +1,185 @@
+<?php
+
+namespace App\Services;
+
+use App\Exceptions\AiServiceException;
+use App\Models\Document;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
+
+class AiServiceClient
+{
+    private function http(bool $index = false): PendingRequest
+    {
+        $key = config('ai.api_key');
+        if (! is_string($key) || trim($key) === '') {
+            throw new AiServiceException('AI service credentials are not configured.');
+        }
+
+        return Http::baseUrl(rtrim(config('ai.url'), '/'))->acceptJson()->withToken($key)
+            ->connectTimeout(5)->timeout(config($index ? 'ai.index_timeout' : 'ai.timeout'));
+    }
+
+    private function call(string $method, string $path, array $data = [], bool $index = false, bool $missingOk = false, ?Document $document = null): array
+    {
+        if (($data['filters'] ?? null) === []) {
+            unset($data['filters']);
+        }
+        $stream = null;
+        try {
+            $http = $this->http($index);
+            if ($document) {
+                $stream = Storage::disk('documents')->readStream($document->storage_path);
+                $response = $http->attach('file', $stream, $document->original_filename)->post($path, [
+                    'document_id' => $document->id,
+                    'metadata' => json_encode(['owner_user_id' => (string) $document->user_id], JSON_THROW_ON_ERROR),
+                ]);
+            } else {
+                $response = $http->send($method, $path, $method === 'GET' ? ['query' => $data] : ['json' => $data]);
+            }
+        } catch (ConnectionException $e) {
+            // Never propagate provider response bodies, URLs, headers or credentials.
+            throw new AiServiceException('AI service connection failed or timed out.');
+        } finally {
+            if (is_resource($stream)) {
+                fclose($stream);
+            }
+        }
+        if ($missingOk && $response->status() === 404) {
+            return ['already_absent' => true];
+        }
+        if (! $response->successful()) {
+            throw new AiServiceException('AI service returned HTTP '.$response->status().'.');
+        }
+        $result = $response->json();
+        if (! is_array($result) || array_is_list($result)) {
+            throw new AiServiceException('AI service returned an invalid response.');
+        }
+
+        return $result;
+    }
+
+    public function settings(): array
+    {
+        return $this->call('GET', '/internal/dashboard');
+    }
+
+    public function index(Document $document): array
+    {
+        $result = $this->call('POST', '/api/v1/chunks/documents', index: true, document: $document);
+        $this->validate($result, [
+            'document_id' => 'required|string', 'total_chunks' => 'required|integer|min:1',
+            'dimensions' => 'required|integer|min:1', 'embedding_model' => 'required|string', 'metrics' => 'required|array',
+        ]);
+        if ($result['document_id'] !== $document->id) {
+            throw new AiServiceException('AI service document identifier mismatch.');
+        }
+
+        return $result;
+    }
+
+    public function information(string $id): array
+    {
+        $result = $this->call('GET', '/api/v1/chunks/documents/'.rawurlencode($id));
+        $this->validate($result, ['document_id' => 'required|string', 'chunks' => 'present|array']);
+        if ($result['document_id'] !== $id) {
+            throw new AiServiceException('AI service document identifier mismatch.');
+        }
+
+        return $result;
+    }
+
+    public function delete(string $id): array
+    {
+        $result = $this->call('DELETE', '/api/v1/chunks/documents/'.rawurlencode($id), index: true, missingOk: true);
+        if (! isset($result['already_absent']) && ($result['deleted_document'] ?? null) !== $id) {
+            throw new AiServiceException('AI service deletion confirmation is invalid.');
+        }
+
+        return $result;
+    }
+
+    public function ask(array $input): array
+    {
+        $result = $this->call('POST', '/rag/ask', $input);
+        $this->validate($result, [
+            'question' => 'required|string', 'status' => 'required|in:answered,insufficient_context,invalid_generated_output,generation_failed',
+            'answer' => 'present|nullable|string', 'sources' => 'present|array|max:64',
+            'cited_source_ids' => 'present|array|max:64', 'cited_source_ids.*' => 'integer|min:1|distinct',
+            'prompt_version' => 'required|string|max:255', 'generation_model' => 'nullable|string|max:255',
+            'metrics' => 'required|array',
+        ]);
+        $this->validateSources($result['sources']);
+        if (isset($result['retrieval_stages'])) {
+            $this->validate($result, [
+                'retrieval_stages' => 'array:semantic,bm25,rrf,candidates,reranked,final',
+                'retrieval_stages.*' => 'array|max:128',
+                'retrieval_stages.*.*.payload.document_id' => 'required|uuid',
+            ]);
+        }
+        if ($result['question'] !== $input['question']) {
+            throw new AiServiceException('AI service question mismatch.');
+        }
+        if (in_array($result['status'], ['answered', 'insufficient_context']) && (! is_string($result['answer']) || ! trim($result['answer']))) {
+            throw new AiServiceException('AI service returned an empty answer.');
+        }
+        $ids = array_column($result['sources'], 'source_id');
+        if (count($ids) !== count(array_unique($ids)) || array_diff($result['cited_source_ids'], $ids)) {
+            throw new AiServiceException('AI service returned invalid citations.');
+        }
+        if ($result['status'] === 'answered' && ! $result['cited_source_ids']) {
+            throw new AiServiceException('AI service answered without citations.');
+        }
+        if (in_array($result['status'], ['answered', 'insufficient_context'])) {
+            preg_match_all('/\[(\d+)\]/', $result['answer'], $matches);
+            $inAnswer = array_values(array_unique(array_map('intval', $matches[1])));
+            $cited = $result['cited_source_ids'];
+            sort($inAnswer);
+            sort($cited);
+            if ($inAnswer !== $cited) {
+                throw new AiServiceException('AI service citation mapping is invalid.');
+            }
+        }
+
+        return $result;
+    }
+
+    public function preview(array $input): array
+    {
+        $result = $this->call('POST', '/rag/preview', $input);
+        $this->validate($result, ['question' => 'required|string', 'sources' => 'present|array|max:64', 'retrieved_chunks' => 'present|array|max:64', 'messages' => 'required|array', 'metrics' => 'required|array', 'token_budget' => 'required|array']);
+        $this->validateSources($result['sources']);
+        if (isset($result['retrieval_stages'])) {
+            $this->validate($result, [
+                'retrieval_stages' => 'array:semantic,bm25,rrf,candidates,reranked,final',
+                'retrieval_stages.*' => 'array|max:128',
+                'retrieval_stages.*.*.payload.document_id' => 'required|uuid',
+            ]);
+        }
+        if ($result['question'] !== $input['question']) {
+            throw new AiServiceException('AI service question mismatch.');
+        }
+
+        return $result;
+    }
+
+    private function validateSources(array $sources): void
+    {
+        $this->validate(['sources' => $sources], [
+            'sources.*.source_id' => 'required|integer|min:1', 'sources.*.document_id' => 'required|uuid',
+            'sources.*.chunk_id' => 'required|string|max:255', 'sources.*.filename' => 'required|string|max:255',
+            'sources.*.page_number' => 'nullable|integer|min:1', 'sources.*.similarity' => 'present|nullable|numeric|between:-1,1',
+            'sources.*.text' => 'required|string',
+        ]);
+    }
+
+    private function validate(array $data, array $rules): void
+    {
+        if (Validator::make($data, $rules)->fails()) {
+            throw new AiServiceException('AI service response does not match the expected schema.');
+        }
+    }
+}

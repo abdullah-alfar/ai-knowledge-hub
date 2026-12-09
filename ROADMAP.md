@@ -1,0 +1,77 @@
+# AI Knowledge Hub — learning roadmap
+
+Laravel owns authentication, authorization, document management, business logic,
+and the REST application API. An independent Python/FastAPI service owns AI work.
+The planned stack includes MariaDB (local learning credentials: root/root), Qdrant,
+Ollama, Redis, and Docker Compose. Phases 4.1–4.2 use Python and Ollama. Phase 4.3 adds persistent Qdrant,
+running directly without Docker; a Qdrant-only Compose file is optional. Phase 4.4
+adds extraction and chunk indexing in a separate persistent collection. Phase 4.5
+adds a visible retrieval → context → prompt → generation → citation-validation pipeline.
+Phase 4.6 adds Sanctum authentication, private uploads, MariaDB application data
+and database queue jobs, server-derived retrieval allowlists, and saved chat/source history.
+
+| Phase | Learning objective | Status |
+| --- | --- | --- |
+| 4.1 — Embeddings and Vectors | Direct Ollama embeddings, validation, dimensions, timings, API and standalone examples | Implemented and verified |
+| 4.2 — Cosine Similarity and Semantic Search | Python cosine math, in-memory indexing, embedding reuse, ranked retrieval and examples | Implemented and verified |
+| 4.3 — Qdrant Vector Database | Persistent cosine collections, compatible embedding space, hash-aware upserts, CRUD, filtered Qdrant retrieval, pagination and restart verification | Implemented and verified with native Qdrant |
+| 4.4 — Document Processing and Chunking | PDF/DOCX/TXT/Markdown extraction, three character-based chunkers, previews, reusable chunk embeddings, persistent chunk CRUD and retrieval | Implemented and verified with native Qdrant and CPU Ollama |
+| 4.5 — RAG Pipeline | Budgeted chunk context, versioned grounded prompts, separate Ollama generation, citation validation, previews and standalone examples | Implemented and verified with native Qdrant and CPU Ollama |
+| 4.6 — Laravel and Python Integration | Sanctum API, MariaDB models, private originals, database jobs, internal service authentication, owned-document retrieval and durable chat/source snapshots | Implemented and verified with native MariaDB, Qdrant and CPU Ollama |
+| 4.6.1 — AI Knowledge Hub Dashboard | React/Shadcn dashboard, Laravel-only API access, owned statistics, document lifecycle, cited chat, educational prompt inspection and real analytics | Implemented and verified with native services |
+| 4.7 — Advanced RAG and Evaluation | Further retrieval and evaluation work | Partially implemented: 4.7.1 only |
+| 4.7.1 — Advanced Retrieval | BM25, hybrid RRF, optional CPU cross-encoder, owned Laravel forwarding and Playground inspection | Implemented and verified |
+| 4.8 — Function Calling | Validate and execute model-selected tools | Planned |
+| 4.9 — AI Agents | Introduce bounded multi-step reasoning and tool use | Planned |
+| 4.10 — Security and Multi-tenancy | Enforce tenant isolation and application security | Planned |
+
+The implemented phases deliberately exclude OCR, semantic AI chunking,
+conversation history in LLM prompts, query rewriting, multi-query retrieval, context compression,
+formal evaluation, tools, agents, Redis, advanced
+tenancy/RBAC, and full-stack orchestration. The existing ai-prompt-lab project
+remains separate and untouched.
+
+Phase 4.2 verification: 114 automated tests, Ruff checks, and separate real CPU
+Ollama runs. See [verification evidence](docs/PHASE_4_2_VERIFICATION.md).
+
+Phase 4.3 verification uses official Qdrant 1.20.3 and CPU `nomic-embed-text`,
+including native server and Python process restarts. Docker runtime verification
+was not performed, following the request to run without Docker. See
+[Phase 4.3 evidence](docs/PHASE_4_3_VERIFICATION.md).
+
+Phase 4.4 verification: 182 default tests pass (two integration tests skipped),
+184 pass with real integrations enabled, and Ruff lint/format checks pass.
+Four sample files produce 24 persistent 768-dimensional chunks. Real retrieval,
+embedding reuse across fresh clients, obsolete chunk removal, deletion, and
+context-limit rejection are recorded separately from mocked automated tests.
+The original Phase 4.3 collection's payload/vector hash remains unchanged.
+See [Phase 4.4 evidence](docs/PHASE_4_4_VERIFICATION.md).
+
+Phase 4.5 verification: see [recorded evidence](docs/PHASE_4_5_VERIFICATION.md)
+for test totals and five real questions against the existing collection. Three
+policy questions receive cited answers, an unrelated question skips generation,
+and a related question with missing policy details reports insufficient context.
+Real prompt iterations and their rejected citation-only outputs are retained.
+Existing collection payload/vector hashes remain unchanged.
+
+Phase 4.6 verification: 21 Laravel tests (107 assertions), 260 Python tests with
+all three live integrations enabled, Pint, Ruff and Composer validation pass.
+A real PDF upload, MariaDB worker, four Qdrant chunks, cited Ollama answer,
+two-user isolation, and deletion with preserved source history were verified.
+Original Qdrant collection hashes remain unchanged. See
+[Phase 4.6 evidence](docs/PHASE_4_6_VERIFICATION.md) and the
+[Laravel API guide](docs/LARAVEL_API_GUIDE.md). Remaining Phase 4.7 features and Phases 4.8–4.10 remain planned.
+
+Phase 4.6.1 adds the pnpm-managed React dashboard, validated per-request generation
+controls, document selection, authenticated statistics and safe read-only service
+configuration. A nullable additive document indexing-duration column preserves
+historical records. All earlier Python and Laravel functionality remains available.
+See [dashboard startup and verification](docs/PHASE_4_6_1_VERIFICATION.md).
+That phase did not add advanced retrieval, streaming or conversational memory.
+
+Phase 4.7.1 adds BM25 over cached authorized payloads, hybrid reciprocal rank
+fusion, lazy optional CPU cross-encoder reranking, nullable actual timing metrics,
+validated Laravel forwarding and source persistence, and Playground stage tables.
+It preserves existing collections and uses an isolated verification collection.
+Query rewriting, multi-query retrieval, compression and formal evaluation remain
+unimplemented. See [real scores, tests and limitations](docs/PHASE_4_7_1_VERIFICATION.md).

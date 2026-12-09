@@ -1,0 +1,37 @@
+{
+  "verified_at_utc": "2026-12-02T12:13:57.634111+00:00",
+  "python": "3.12.3",
+  "architecture": "x86_64",
+  "qdrant": {
+    "title": "qdrant - vector search engine",
+    "version": "1.20.3",
+    "commit": "0e7061a7ad2e0660ca7507ad154eb2e95e6f51c6"
+  },
+  "ollama_version": {
+    "version": "0.40.19"
+  },
+  "ollama_running_models": {
+    "models": [
+      {
+        "name": "nomic-embed-text:latest",
+        "model": "nomic-embed-text:latest",
+        "size": 389053152,
+        "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "nomic-bert",
+          "families": [
+            "nomic-bert"
+          ],
+          "parameter_size": "137M",
+          "quantization_level": "F16"
+        },
+        "expires_at": "2026-12-02T15:18:22.328090983+03:00",
+        "size_vram": 0,
+        "context_length": 2048,
+        "runner": "llamacpp"
+      }
+    ]
+  }
+}

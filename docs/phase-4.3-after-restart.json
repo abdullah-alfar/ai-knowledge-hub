@@ -1,0 +1,62 @@
+{
+  "collection": {
+    "collection": "ai_knowledge_hub",
+    "status": "green",
+    "count": 6,
+    "distance": "Cosine",
+    "schema_version": 1,
+    "requested_model": "nomic-embed-text",
+    "embedding_model": "nomic-embed-text",
+    "dimensions": 768,
+    "document_prefix": "search_document: ",
+    "query_prefix": "search_query: ",
+    "metrics": {
+      "qdrant_ms": 13.690475003386382,
+      "embedded_texts": 0,
+      "embedding": null,
+      "probe_embedded_texts": 1,
+      "probe_embedding": {
+        "execution_ms": 18.67157200103975,
+        "ollama_total_duration_ns": 17325560,
+        "ollama_load_duration_ns": 651116,
+        "ollama_prompt_eval_count": 13
+      },
+      "execution_ms": 32.47293900130899
+    }
+  },
+  "data": {
+    "documents": [
+      {
+        "text": "HR policy: Employees receive 20 days of paid annual leave. Submit vacation requests to your manager at least two weeks before the planned absence.",
+        "id": "hr-leave",
+        "metadata": {
+          "department": "HR",
+          "category": "policy"
+        },
+        "content_hash": "e579ab0919b37efcb7ab630d50b2f0f4e4cc641bc4144e127b869f80de92455a",
+        "embedding_model": "nomic-embed-text",
+        "dimensions": 768
+      },
+      {
+        "text": "Database administration: Investigate slow MariaDB queries using the slow query log and EXPLAIN. Review indexes and query execution plans before changing the database configuration.",
+        "id": "db-performance",
+        "metadata": {
+          "department": "Database",
+          "category": "administration"
+        },
+        "content_hash": "7e3a51c010bf23f6e4504f2b8a487904c273995eccb916c6a707c4476a06dc37",
+        "embedding_model": "nomic-embed-text",
+        "dimensions": 768
+      }
+    ],
+    "next_offset": "8f694747-1c32-5e1f-acd7-81cdc4b4e465",
+    "metrics": {
+      "qdrant_ms": 5.566738000197802,
+      "embedded_texts": 0,
+      "embedding": null,
+      "probe_embedded_texts": 0,
+      "probe_embedding": null,
+      "execution_ms": 5.608817999018356
+    }
+  }
+}

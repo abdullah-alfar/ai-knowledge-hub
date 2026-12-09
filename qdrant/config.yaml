@@ -1,0 +1,9 @@
+# Run Qdrant from the repository root; these paths are relative to that directory.
+storage:
+  storage_path: ./qdrant/storage
+  snapshots_path: ./qdrant/snapshots
+service:
+  host: 127.0.0.1
+  http_port: 6333
+  grpc_port: 6334
+telemetry_disabled: true

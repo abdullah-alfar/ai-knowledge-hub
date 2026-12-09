@@ -1,0 +1,443 @@
+{
+  "verified_at_utc": "2026-12-02T12:12:54.602811+00:00",
+  "base_url": "http://127.0.0.1:8043",
+  "responses": {
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "ai-knowledge-hub",
+        "check": "liveness"
+      }
+    },
+    "collection": {
+      "status": 200,
+      "body": {
+        "collection": "ai_knowledge_hub",
+        "status": "green",
+        "count": 6,
+        "distance": "Cosine",
+        "schema_version": 1,
+        "requested_model": "nomic-embed-text",
+        "embedding_model": "nomic-embed-text",
+        "dimensions": 768,
+        "document_prefix": "search_document: ",
+        "query_prefix": "search_query: ",
+        "metrics": {
+          "qdrant_ms": 11.379179999494227,
+          "embedded_texts": 0,
+          "embedding": null,
+          "probe_embedded_texts": 1,
+          "probe_embedding": {
+            "execution_ms": 18.872134998673573,
+            "ollama_total_duration_ns": 17494221,
+            "ollama_load_duration_ns": 529141,
+            "ollama_prompt_eval_count": 13
+          },
+          "execution_ms": 30.386812999495305
+        }
+      }
+    },
+    "page_1": {
+      "status": 200,
+      "body": {
+        "documents": [
+          {
+            "text": "HR policy: Employees receive 20 days of paid annual leave. Submit vacation requests to your manager at least two weeks before the planned absence.",
+            "id": "hr-leave",
+            "metadata": {
+              "department": "HR",
+              "category": "policy"
+            },
+            "content_hash": "e579ab0919b37efcb7ab630d50b2f0f4e4cc641bc4144e127b869f80de92455a",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768
+          },
+          {
+            "text": "Database administration: Investigate slow MariaDB queries using the slow query log and EXPLAIN. Review indexes and query execution plans before changing the database configuration.",
+            "id": "db-performance",
+            "metadata": {
+              "department": "Database",
+              "category": "administration"
+            },
+            "content_hash": "7e3a51c010bf23f6e4504f2b8a487904c273995eccb916c6a707c4476a06dc37",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768
+          }
+        ],
+        "next_offset": "8f694747-1c32-5e1f-acd7-81cdc4b4e465",
+        "metrics": {
+          "qdrant_ms": 5.450265998661052,
+          "embedded_texts": 0,
+          "embedding": null,
+          "probe_embedded_texts": 0,
+          "probe_embedding": null,
+          "execution_ms": 5.497589998412877
+        }
+      }
+    },
+    "page_2": {
+      "status": 200,
+      "body": {
+        "documents": [
+          {
+            "text": "HR policy: Remote work is permitted two days per week with manager approval. Record your work location in the employee portal.",
+            "id": "hr-remote",
+            "metadata": {
+              "department": "HR",
+              "category": "policy"
+            },
+            "content_hash": "a15e4d71025563324bc97f3332f40143a7604a69df2ee4e652203d12e3310c25",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768
+          },
+          {
+            "text": "Database administration: Back up MariaDB daily using mariadb-dump. Store encrypted backups separately from the database server and regularly test restoration.",
+            "id": "db-backup",
+            "metadata": {
+              "department": "Database",
+              "category": "administration"
+            },
+            "content_hash": "c605a2fcac1de23d381cae2754f0cc30b32a324c7297a8ece79018bb66656894",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768
+          }
+        ],
+        "next_offset": "d7b97937-8e52-576b-84c6-c7c88485ad6d",
+        "metrics": {
+          "qdrant_ms": 4.383781997603364,
+          "embedded_texts": 0,
+          "embedding": null,
+          "probe_embedded_texts": 0,
+          "probe_embedding": null,
+          "execution_ms": 4.409776000102283
+        }
+      }
+    },
+    "page_3": {
+      "status": 200,
+      "body": {
+        "documents": [
+          {
+            "text": "IT support: To reset a forgotten password, open the company identity portal, choose Forgot password, and verify your identity with multi-factor authentication.",
+            "id": "it-password",
+            "metadata": {
+              "department": "IT",
+              "category": "support"
+            },
+            "content_hash": "12e34df9e775b8c37af48e1144009d61798b1435d075a7456ea4ed60b5d55fa5",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768
+          },
+          {
+            "text": "IT support: For remote access, install the company VPN client, sign in with your work account, and approve the multi-factor authentication prompt. Contact the help desk if the connection fails.",
+            "id": "it-vpn",
+            "metadata": {
+              "department": "IT",
+              "category": "support"
+            },
+            "content_hash": "80815542ee3461e6de4e06b86a74115600bfb8142725e6b905839951acb85e0b",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768
+          }
+        ],
+        "next_offset": null,
+        "metrics": {
+          "qdrant_ms": 4.230855000059819,
+          "embedded_texts": 0,
+          "embedding": null,
+          "probe_embedded_texts": 0,
+          "probe_embedding": null,
+          "execution_ms": 4.256052001437638
+        }
+      }
+    },
+    "insert": {
+      "status": 200,
+      "body": {
+        "collection": "ai_knowledge_hub",
+        "indexed_documents": 1,
+        "reused_embeddings": 0,
+        "metadata_updates": 0,
+        "documents": [
+          {
+            "text": "IT support can reset your password.",
+            "id": "phase-4.3-verification",
+            "metadata": {
+              "department": "IT",
+              "category": "support"
+            },
+            "content_hash": "ee7a83fbc3c619e8f931b4a8553ab9f75295ed1f129cf4a44f07f0ff16cf8605",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768
+          }
+        ],
+        "metrics": {
+          "qdrant_ms": 11.710881000908557,
+          "embedded_texts": 1,
+          "embedding": {
+            "execution_ms": 18.80900899777771,
+            "ollama_total_duration_ns": 17591547,
+            "ollama_load_duration_ns": 433779,
+            "ollama_prompt_eval_count": 13
+          },
+          "probe_embedded_texts": 0,
+          "probe_embedding": null,
+          "execution_ms": 30.75531800277531
+        }
+      }
+    },
+    "retrieve": {
+      "status": 200,
+      "body": {
+        "document": {
+          "text": "IT support can reset your password.",
+          "id": "phase-4.3-verification",
+          "metadata": {
+            "department": "IT",
+            "category": "support"
+          },
+          "content_hash": "ee7a83fbc3c619e8f931b4a8553ab9f75295ed1f129cf4a44f07f0ff16cf8605",
+          "embedding_model": "nomic-embed-text",
+          "dimensions": 768
+        },
+        "metrics": {
+          "qdrant_ms": 4.142078996665077,
+          "embedded_texts": 0,
+          "embedding": null,
+          "probe_embedded_texts": 0,
+          "probe_embedding": null,
+          "execution_ms": 4.18827700195834
+        }
+      }
+    },
+    "metadata_update": {
+      "status": 200,
+      "body": {
+        "collection": "ai_knowledge_hub",
+        "indexed_documents": 1,
+        "reused_embeddings": 1,
+        "metadata_updates": 1,
+        "documents": [
+          {
+            "text": "IT support can reset your password.",
+            "id": "phase-4.3-verification",
+            "metadata": {
+              "department": "IT",
+              "category": "verification"
+            },
+            "content_hash": "ee7a83fbc3c619e8f931b4a8553ab9f75295ed1f129cf4a44f07f0ff16cf8605",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768
+          }
+        ],
+        "metrics": {
+          "qdrant_ms": 6.046799997420749,
+          "embedded_texts": 0,
+          "embedding": null,
+          "probe_embedded_texts": 0,
+          "probe_embedding": null,
+          "execution_ms": 6.149600998469396
+        }
+      }
+    },
+    "text_update": {
+      "status": 200,
+      "body": {
+        "collection": "ai_knowledge_hub",
+        "indexed_documents": 1,
+        "reused_embeddings": 0,
+        "metadata_updates": 0,
+        "documents": [
+          {
+            "text": "Reset your password through the company identity portal.",
+            "id": "phase-4.3-verification",
+            "metadata": {
+              "department": "IT",
+              "category": "verification"
+            },
+            "content_hash": "cdeccdf7e322908ba66df6f9c596878f736dc493c22e79a13adbe200733f2adc",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768
+          }
+        ],
+        "metrics": {
+          "qdrant_ms": 8.035894003114663,
+          "embedded_texts": 1,
+          "embedding": {
+            "execution_ms": 20.438875999388983,
+            "ollama_total_duration_ns": 19428959,
+            "ollama_load_duration_ns": 2003676,
+            "ollama_prompt_eval_count": 15
+          },
+          "probe_embedded_texts": 0,
+          "probe_embedding": null,
+          "execution_ms": 28.67195499857189
+        }
+      }
+    },
+    "filtered_search": {
+      "status": 200,
+      "body": {
+        "query": "Forgot my password",
+        "model": "nomic-embed-text",
+        "dimensions": 768,
+        "indexed_documents": 7,
+        "top_k": 2,
+        "min_similarity": -1.0,
+        "exact": true,
+        "results": [
+          {
+            "id": "phase-4.3-verification",
+            "text": "Reset your password through the company identity portal.",
+            "payload": {
+              "text": "Reset your password through the company identity portal.",
+              "id": "phase-4.3-verification",
+              "metadata": {
+                "department": "IT",
+                "category": "verification"
+              },
+              "content_hash": "cdeccdf7e322908ba66df6f9c596878f736dc493c22e79a13adbe200733f2adc",
+              "embedding_model": "nomic-embed-text",
+              "dimensions": 768
+            },
+            "similarity": 0.6435114,
+            "rank": 1
+          }
+        ],
+        "metrics": {
+          "qdrant_ms": 7.674627999222139,
+          "embedded_texts": 1,
+          "embedding": {
+            "execution_ms": 17.103302001487464,
+            "ollama_total_duration_ns": 16214165,
+            "ollama_load_duration_ns": 466551,
+            "ollama_prompt_eval_count": 9
+          },
+          "probe_embedded_texts": 0,
+          "probe_embedding": null,
+          "execution_ms": 24.937100999522954
+        }
+      }
+    },
+    "delete": {
+      "status": 200,
+      "body": {
+        "deleted_document": "phase-4.3-verification",
+        "metrics": {
+          "qdrant_ms": 5.983257004118059,
+          "embedded_texts": 0,
+          "embedding": null,
+          "probe_embedded_texts": 0,
+          "probe_embedding": null,
+          "execution_ms": 6.062563999876147
+        }
+      }
+    },
+    "missing_after_delete": {
+      "status": 404,
+      "body": {
+        "detail": "Document not found"
+      }
+    },
+    "missing_update": {
+      "status": 404,
+      "body": {
+        "detail": "Document not found"
+      }
+    },
+    "final_collection": {
+      "status": 200,
+      "body": {
+        "collection": "ai_knowledge_hub",
+        "status": "green",
+        "count": 6,
+        "distance": "Cosine",
+        "schema_version": 1,
+        "requested_model": "nomic-embed-text",
+        "embedding_model": "nomic-embed-text",
+        "dimensions": 768,
+        "document_prefix": "search_document: ",
+        "query_prefix": "search_query: ",
+        "metrics": {
+          "qdrant_ms": 4.809728001418989,
+          "embedded_texts": 0,
+          "embedding": null,
+          "probe_embedded_texts": 0,
+          "probe_embedding": null,
+          "execution_ms": 4.828756002098089
+        }
+      }
+    },
+    "phase_4_1_embedding": {
+      "status": 200,
+      "body": {
+        "model": "nomic-embed-text",
+        "dimensions": 768,
+        "metrics": {
+          "execution_ms": 19.176612000592286,
+          "ollama_total_duration_ns": 18066644,
+          "ollama_load_duration_ns": 551178,
+          "ollama_prompt_eval_count": 8
+        }
+      },
+      "vector_coordinates_saved": false
+    },
+    "phase_4_2_index": {
+      "status": 200,
+      "body": {
+        "model": "nomic-embed-text",
+        "dimensions": 768,
+        "count": 1,
+        "documents": [
+          {
+            "text": "Reset your password in the identity portal.",
+            "id": "legacy-it"
+          }
+        ],
+        "reused_documents": 0,
+        "metrics": {
+          "execution_ms": 21.64693799932138,
+          "similarity_ms": null,
+          "embedded_texts": 1,
+          "embedding": {
+            "execution_ms": 21.568862001004163,
+            "ollama_total_duration_ns": 20453847,
+            "ollama_load_duration_ns": 598660,
+            "ollama_prompt_eval_count": 14
+          }
+        }
+      }
+    },
+    "phase_4_2_search": {
+      "status": 200,
+      "body": {
+        "query": "Forgot password",
+        "model": "nomic-embed-text",
+        "dimensions": 768,
+        "indexed_documents": 1,
+        "top_k": 1,
+        "min_similarity": -1.0,
+        "results": [
+          {
+            "text": "Reset your password in the identity portal.",
+            "id": "legacy-it",
+            "similarity": 0.659911450455343,
+            "rank": 1
+          }
+        ],
+        "metrics": {
+          "execution_ms": 20.09266899767681,
+          "similarity_ms": 0.5345640020095743,
+          "embedded_texts": 1,
+          "embedding": {
+            "execution_ms": 19.48652799910633,
+            "ollama_total_duration_ns": 18401425,
+            "ollama_load_duration_ns": 620428,
+            "ollama_prompt_eval_count": 8
+          }
+        }
+      }
+    }
+  }
+}

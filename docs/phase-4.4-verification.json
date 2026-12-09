@@ -1,0 +1,1286 @@
+{
+  "executed_at_utc": "2026-12-03T06:33:07.219178+00:00",
+  "cpu_num_gpu": 0,
+  "options": {
+    "chunk_size": 200,
+    "chunk_overlap": 40,
+    "chunking_strategy": "recursive"
+  },
+  "index": {
+    "pdf": {
+      "document_id": "phase44-pdf",
+      "total_chunks": 6,
+      "reused_embeddings": 0,
+      "removed_chunks": 0,
+      "dimensions": 768,
+      "embedding_model": "nomic-embed-text",
+      "warnings": [],
+      "metrics": {
+        "qdrant_ms": 102.57722600022134,
+        "embedded_texts": 6,
+        "embedding": null,
+        "probe_embedded_texts": 1,
+        "probe_embedding": {
+          "execution_ms": 19.723116000022856,
+          "ollama_total_duration_ns": 18277814,
+          "ollama_load_duration_ns": 520094,
+          "ollama_prompt_eval_count": 13
+        },
+        "embedding_batches": [
+          {
+            "execution_ms": 138.426870000103,
+            "ollama_total_duration_ns": 136431339,
+            "ollama_load_duration_ns": 605604,
+            "ollama_prompt_eval_count": 172
+          }
+        ],
+        "execution_ms": 261.2840410001809
+      }
+    },
+    "docx": {
+      "document_id": "phase44-docx",
+      "total_chunks": 6,
+      "reused_embeddings": 0,
+      "removed_chunks": 0,
+      "dimensions": 768,
+      "embedding_model": "nomic-embed-text",
+      "warnings": [],
+      "metrics": {
+        "qdrant_ms": 23.50204100002884,
+        "embedded_texts": 6,
+        "embedding": null,
+        "probe_embedded_texts": 0,
+        "probe_embedding": null,
+        "embedding_batches": [
+          {
+            "execution_ms": 154.86657400015247,
+            "ollama_total_duration_ns": 152327819,
+            "ollama_load_duration_ns": 691431,
+            "ollama_prompt_eval_count": 199
+          }
+        ],
+        "execution_ms": 178.7667920000331
+      }
+    },
+    "txt": {
+      "document_id": "phase44-txt",
+      "total_chunks": 6,
+      "reused_embeddings": 0,
+      "removed_chunks": 0,
+      "dimensions": 768,
+      "embedding_model": "nomic-embed-text",
+      "warnings": [],
+      "metrics": {
+        "qdrant_ms": 26.090530000146828,
+        "embedded_texts": 6,
+        "embedding": null,
+        "probe_embedded_texts": 0,
+        "probe_embedding": null,
+        "embedding_batches": [
+          {
+            "execution_ms": 143.27947200013114,
+            "ollama_total_duration_ns": 141345520,
+            "ollama_load_duration_ns": 692119,
+            "ollama_prompt_eval_count": 195
+          }
+        ],
+        "execution_ms": 169.7473879999052
+      }
+    },
+    "md": {
+      "document_id": "phase44-md",
+      "total_chunks": 6,
+      "reused_embeddings": 0,
+      "removed_chunks": 0,
+      "dimensions": 768,
+      "embedding_model": "nomic-embed-text",
+      "warnings": [],
+      "metrics": {
+        "qdrant_ms": 31.985830999701648,
+        "embedded_texts": 6,
+        "embedding": null,
+        "probe_embedded_texts": 0,
+        "probe_embedding": null,
+        "embedding_batches": [
+          {
+            "execution_ms": 133.55873999989853,
+            "ollama_total_duration_ns": 131646644,
+            "ollama_load_duration_ns": 495981,
+            "ollama_prompt_eval_count": 196
+          }
+        ],
+        "execution_ms": 165.87696999999935
+      }
+    }
+  },
+  "reuse": {
+    "pdf": {
+      "document_id": "phase44-pdf",
+      "total_chunks": 6,
+      "reused_embeddings": 6,
+      "removed_chunks": 0,
+      "dimensions": 768,
+      "embedding_model": "nomic-embed-text",
+      "warnings": [],
+      "metrics": {
+        "qdrant_ms": 12.334848000136844,
+        "embedded_texts": 0,
+        "embedding": null,
+        "probe_embedded_texts": 0,
+        "probe_embedding": null,
+        "embedding_batches": [],
+        "execution_ms": 12.564913000005618
+      }
+    },
+    "docx": {
+      "document_id": "phase44-docx",
+      "total_chunks": 6,
+      "reused_embeddings": 6,
+      "removed_chunks": 0,
+      "dimensions": 768,
+      "embedding_model": "nomic-embed-text",
+      "warnings": [],
+      "metrics": {
+        "qdrant_ms": 18.475500000022294,
+        "embedded_texts": 0,
+        "embedding": null,
+        "probe_embedded_texts": 0,
+        "probe_embedding": null,
+        "embedding_batches": [],
+        "execution_ms": 18.67410399995606
+      }
+    },
+    "txt": {
+      "document_id": "phase44-txt",
+      "total_chunks": 6,
+      "reused_embeddings": 6,
+      "removed_chunks": 0,
+      "dimensions": 768,
+      "embedding_model": "nomic-embed-text",
+      "warnings": [],
+      "metrics": {
+        "qdrant_ms": 12.60898200007432,
+        "embedded_texts": 0,
+        "embedding": null,
+        "probe_embedded_texts": 0,
+        "probe_embedding": null,
+        "embedding_batches": [],
+        "execution_ms": 12.806147999981476
+      }
+    },
+    "md": {
+      "document_id": "phase44-md",
+      "total_chunks": 6,
+      "reused_embeddings": 6,
+      "removed_chunks": 0,
+      "dimensions": 768,
+      "embedding_model": "nomic-embed-text",
+      "warnings": [],
+      "metrics": {
+        "qdrant_ms": 17.241915999875346,
+        "embedded_texts": 0,
+        "embedding": null,
+        "probe_embedded_texts": 0,
+        "probe_embedding": null,
+        "embedding_batches": [],
+        "execution_ms": 17.422920999933922
+      }
+    }
+  },
+  "previews": {
+    "pdf": {
+      "document": {
+        "document_id": "phase44-pdf",
+        "filename": "policies.pdf",
+        "file_type": "pdf",
+        "pages": [
+          {
+            "text": "Fictional Knowledge Hub policies\n",
+            "page_number": 1
+          },
+          {
+            "text": "HR leave policy: Employees receive twenty paid vacation days per year.\nRequest leave through the HR portal at least five working days in advance.\nManagers approve requests before travel bookings.\n",
+            "page_number": 2
+          },
+          {
+            "text": "IT account support: Reset a forgotten password using the self-service\npassword portal. If multi-factor authentication is unavailable, contact the\nIT support desk and verify your identity. Never share passwords with\ncolleagues.\n",
+            "page_number": 3
+          },
+          {
+            "text": "Database administration: Back up MariaDB every night using mariadb-backup.\nEncrypt backup archives and keep them for thirty days. Test restoration\nmonthly on an isolated server before relying on a backup.\n",
+            "page_number": 4
+          }
+        ],
+        "warnings": []
+      },
+      "chunks": [
+        {
+          "chunk_index": 0,
+          "text": "Fictional Knowledge Hub policies\n",
+          "page_number": 1,
+          "start_char": 0,
+          "end_char": 33
+        },
+        {
+          "chunk_index": 1,
+          "text": "HR leave policy: Employees receive twenty paid vacation days per year.\nRequest leave through the HR portal at least five working days in advance.\nManagers approve requests before travel bookings.\n",
+          "page_number": 2,
+          "start_char": 0,
+          "end_char": 196
+        },
+        {
+          "chunk_index": 2,
+          "text": "IT account support: Reset a forgotten password using the self-service\npassword portal. If multi-factor authentication is unavailable, contact the\nIT support desk and verify your identity. ",
+          "page_number": 3,
+          "start_char": 0,
+          "end_char": 188
+        },
+        {
+          "chunk_index": 3,
+          "text": " support desk and verify your identity. Never share passwords with\ncolleagues.\n",
+          "page_number": 3,
+          "start_char": 148,
+          "end_char": 227
+        },
+        {
+          "chunk_index": 4,
+          "text": "Database administration: Back up MariaDB every night using mariadb-backup.\nEncrypt backup archives and keep them for thirty days. ",
+          "page_number": 4,
+          "start_char": 0,
+          "end_char": 130
+        },
+        {
+          "chunk_index": 5,
+          "text": "archives and keep them for thirty days. Test restoration\nmonthly on an isolated server before relying on a backup.\n",
+          "page_number": 4,
+          "start_char": 90,
+          "end_char": 205
+        }
+      ]
+    },
+    "docx": {
+      "document": {
+        "document_id": "phase44-docx",
+        "filename": "policies.docx",
+        "file_type": "docx",
+        "pages": [
+          {
+            "text": "Fictional Knowledge Hub policies\n\nHR leave policy: Employees receive twenty paid vacation days per year. Request leave through the HR portal at least five working days in advance. Managers approve requests before travel bookings.\n\nIT account support: Reset a forgotten password using the self-service password portal. If multi-factor authentication is unavailable, contact the IT support desk and verify your identity. Never share passwords with colleagues.\n\nDatabase administration: Back up MariaDB every night using mariadb-backup. Encrypt backup archives and keep them for thirty days. Test restoration monthly on an isolated server before relying on a backup.\n\nOwner: Training Team\t",
+            "page_number": null
+          }
+        ],
+        "warnings": []
+      },
+      "chunks": [
+        {
+          "chunk_index": 0,
+          "text": "Fictional Knowledge Hub policies\n\nHR leave policy: Employees receive twenty paid vacation days per year. Request leave through the HR portal at least five working days in advance. ",
+          "page_number": null,
+          "start_char": 0,
+          "end_char": 180
+        },
+        {
+          "chunk_index": 1,
+          "text": " at least five working days in advance. Managers approve requests before travel bookings.\n\n",
+          "page_number": null,
+          "start_char": 140,
+          "end_char": 231
+        },
+        {
+          "chunk_index": 2,
+          "text": "prove requests before travel bookings.\n\nIT account support: Reset a forgotten password using the self-service password portal. ",
+          "page_number": null,
+          "start_char": 191,
+          "end_char": 318
+        },
+        {
+          "chunk_index": 3,
+          "text": "using the self-service password portal. If multi-factor authentication is unavailable, contact the IT support desk and verify your identity. Never share passwords with colleagues.\n\n",
+          "page_number": null,
+          "start_char": 278,
+          "end_char": 459
+        },
+        {
+          "chunk_index": 4,
+          "text": "Never share passwords with colleagues.\n\nDatabase administration: Back up MariaDB every night using mariadb-backup. Encrypt backup archives and keep them for thirty days. ",
+          "page_number": null,
+          "start_char": 419,
+          "end_char": 589
+        },
+        {
+          "chunk_index": 5,
+          "text": "archives and keep them for thirty days. Test restoration monthly on an isolated server before relying on a backup.\n\nOwner: Training Team\t",
+          "page_number": null,
+          "start_char": 549,
+          "end_char": 686
+        }
+      ]
+    },
+    "txt": {
+      "document": {
+        "document_id": "phase44-txt",
+        "filename": "policies.txt",
+        "file_type": "txt",
+        "pages": [
+          {
+            "text": "Fictional Knowledge Hub policies\n\nHR leave policy: Employees receive twenty paid vacation days per year. Request leave through the HR portal at least five working days in advance. Managers approve requests before travel bookings.\n\nIT account support: Reset a forgotten password using the self-service password portal. If multi-factor authentication is unavailable, contact the IT support desk and verify your identity. Never share passwords with colleagues.\n\nDatabase administration: Back up MariaDB every night using mariadb-backup. Encrypt backup archives and keep them for thirty days. Test restoration monthly on an isolated server before relying on a backup.\n",
+            "page_number": null
+          }
+        ],
+        "warnings": []
+      },
+      "chunks": [
+        {
+          "chunk_index": 0,
+          "text": "Fictional Knowledge Hub policies\n\nHR leave policy: Employees receive twenty paid vacation days per year. Request leave through the HR portal at least five working days in advance. ",
+          "page_number": null,
+          "start_char": 0,
+          "end_char": 180
+        },
+        {
+          "chunk_index": 1,
+          "text": " at least five working days in advance. Managers approve requests before travel bookings.\n\n",
+          "page_number": null,
+          "start_char": 140,
+          "end_char": 231
+        },
+        {
+          "chunk_index": 2,
+          "text": "prove requests before travel bookings.\n\nIT account support: Reset a forgotten password using the self-service password portal. ",
+          "page_number": null,
+          "start_char": 191,
+          "end_char": 318
+        },
+        {
+          "chunk_index": 3,
+          "text": "using the self-service password portal. If multi-factor authentication is unavailable, contact the IT support desk and verify your identity. Never share passwords with colleagues.\n\n",
+          "page_number": null,
+          "start_char": 278,
+          "end_char": 459
+        },
+        {
+          "chunk_index": 4,
+          "text": "Never share passwords with colleagues.\n\nDatabase administration: Back up MariaDB every night using mariadb-backup. Encrypt backup archives and keep them for thirty days. ",
+          "page_number": null,
+          "start_char": 419,
+          "end_char": 589
+        },
+        {
+          "chunk_index": 5,
+          "text": "archives and keep them for thirty days. Test restoration monthly on an isolated server before relying on a backup.\n",
+          "page_number": null,
+          "start_char": 549,
+          "end_char": 664
+        }
+      ]
+    },
+    "md": {
+      "document": {
+        "document_id": "phase44-md",
+        "filename": "policies.md",
+        "file_type": "md",
+        "pages": [
+          {
+            "text": "# Fictional Knowledge Hub policies\n\nHR leave policy: Employees receive twenty paid vacation days per year. Request leave through the HR portal at least five working days in advance. Managers approve requests before travel bookings.\n\nIT account support: Reset a forgotten password using the self-service password portal. If multi-factor authentication is unavailable, contact the IT support desk and verify your identity. Never share passwords with colleagues.\n\nDatabase administration: Back up MariaDB every night using mariadb-backup. Encrypt backup archives and keep them for thirty days. Test restoration monthly on an isolated server before relying on a backup.\n",
+            "page_number": null
+          }
+        ],
+        "warnings": []
+      },
+      "chunks": [
+        {
+          "chunk_index": 0,
+          "text": "# Fictional Knowledge Hub policies\n\nHR leave policy: Employees receive twenty paid vacation days per year. Request leave through the HR portal at least five working days in advance. ",
+          "page_number": null,
+          "start_char": 0,
+          "end_char": 182
+        },
+        {
+          "chunk_index": 1,
+          "text": " at least five working days in advance. Managers approve requests before travel bookings.\n\n",
+          "page_number": null,
+          "start_char": 142,
+          "end_char": 233
+        },
+        {
+          "chunk_index": 2,
+          "text": "prove requests before travel bookings.\n\nIT account support: Reset a forgotten password using the self-service password portal. ",
+          "page_number": null,
+          "start_char": 193,
+          "end_char": 320
+        },
+        {
+          "chunk_index": 3,
+          "text": "using the self-service password portal. If multi-factor authentication is unavailable, contact the IT support desk and verify your identity. Never share passwords with colleagues.\n\n",
+          "page_number": null,
+          "start_char": 280,
+          "end_char": 461
+        },
+        {
+          "chunk_index": 4,
+          "text": "Never share passwords with colleagues.\n\nDatabase administration: Back up MariaDB every night using mariadb-backup. Encrypt backup archives and keep them for thirty days. ",
+          "page_number": null,
+          "start_char": 421,
+          "end_char": 591
+        },
+        {
+          "chunk_index": 5,
+          "text": "archives and keep them for thirty days. Test restoration monthly on an isolated server before relying on a backup.\n",
+          "page_number": null,
+          "start_char": 551,
+          "end_char": 666
+        }
+      ]
+    }
+  },
+  "searches": {
+    "hr": {
+      "query": "How many paid vacation days do employees receive?",
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "top_k": 3,
+      "min_similarity": -1.0,
+      "exact": true,
+      "results": [
+        {
+          "id": "397e97a2-d4f4-512f-977d-226909a33658",
+          "text": "HR leave policy: Employees receive twenty paid vacation days per year.\nRequest leave through the HR portal at least five working days in advance.\nManagers approve requests before travel bookings.\n",
+          "payload": {
+            "document_id": "phase44-pdf",
+            "chunk_id": "397e97a2-d4f4-512f-977d-226909a33658",
+            "chunk_index": 1,
+            "total_chunks": 6,
+            "filename": "policies.pdf",
+            "file_type": "pdf",
+            "text": "HR leave policy: Employees receive twenty paid vacation days per year.\nRequest leave through the HR portal at least five working days in advance.\nManagers approve requests before travel bookings.\n",
+            "content_hash": "761c3ab4a51603ac53495340d65241d5fbe5852348ce039f40c317587d8e4795",
+            "chunk_size": 200,
+            "chunk_overlap": 40,
+            "chunking_strategy": "recursive",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768,
+            "metadata": {
+              "department": "Training",
+              "category": "policy"
+            },
+            "start_char": 0,
+            "end_char": 196,
+            "page_number": 2,
+            "id": "397e97a2-d4f4-512f-977d-226909a33658"
+          },
+          "similarity": 0.861797,
+          "rank": 1,
+          "document_id": "phase44-pdf",
+          "chunk_id": "397e97a2-d4f4-512f-977d-226909a33658"
+        },
+        {
+          "id": "6ac7168a-5c3b-5173-ae11-60c3aa756e66",
+          "text": "# Fictional Knowledge Hub policies\n\nHR leave policy: Employees receive twenty paid vacation days per year. Request leave through the HR portal at least five working days in advance. ",
+          "payload": {
+            "document_id": "phase44-md",
+            "chunk_id": "6ac7168a-5c3b-5173-ae11-60c3aa756e66",
+            "chunk_index": 0,
+            "total_chunks": 6,
+            "filename": "policies.md",
+            "file_type": "md",
+            "text": "# Fictional Knowledge Hub policies\n\nHR leave policy: Employees receive twenty paid vacation days per year. Request leave through the HR portal at least five working days in advance. ",
+            "content_hash": "0a2be19764f747c154bb81ae77a08a3f85741c91e91caafa8f8da586bb535f22",
+            "chunk_size": 200,
+            "chunk_overlap": 40,
+            "chunking_strategy": "recursive",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768,
+            "metadata": {
+              "department": "Training",
+              "category": "policy"
+            },
+            "start_char": 0,
+            "end_char": 182,
+            "id": "6ac7168a-5c3b-5173-ae11-60c3aa756e66"
+          },
+          "similarity": 0.82416725,
+          "rank": 2,
+          "document_id": "phase44-md",
+          "chunk_id": "6ac7168a-5c3b-5173-ae11-60c3aa756e66"
+        },
+        {
+          "id": "001b99a7-9987-5a3d-935c-a97cf47216a0",
+          "text": "Fictional Knowledge Hub policies\n\nHR leave policy: Employees receive twenty paid vacation days per year. Request leave through the HR portal at least five working days in advance. ",
+          "payload": {
+            "document_id": "phase44-docx",
+            "chunk_id": "001b99a7-9987-5a3d-935c-a97cf47216a0",
+            "chunk_index": 0,
+            "total_chunks": 6,
+            "filename": "policies.docx",
+            "file_type": "docx",
+            "text": "Fictional Knowledge Hub policies\n\nHR leave policy: Employees receive twenty paid vacation days per year. Request leave through the HR portal at least five working days in advance. ",
+            "content_hash": "c11872adacadebdd84862bf8e824bdf9dc0f1aedfcdcd3651c75b01ca7de79d7",
+            "chunk_size": 200,
+            "chunk_overlap": 40,
+            "chunking_strategy": "recursive",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768,
+            "metadata": {
+              "department": "Training",
+              "category": "policy"
+            },
+            "start_char": 0,
+            "end_char": 180,
+            "id": "001b99a7-9987-5a3d-935c-a97cf47216a0"
+          },
+          "similarity": 0.8204425,
+          "rank": 3,
+          "document_id": "phase44-docx",
+          "chunk_id": "001b99a7-9987-5a3d-935c-a97cf47216a0"
+        }
+      ],
+      "metrics": {
+        "qdrant_ms": 21.03010200016797,
+        "embedded_texts": 1,
+        "embedding": {
+          "execution_ms": 19.013399999948888,
+          "ollama_total_duration_ns": 18016929,
+          "ollama_load_duration_ns": 1387650,
+          "ollama_prompt_eval_count": 15
+        },
+        "probe_embedded_texts": 0,
+        "probe_embedding": null,
+        "execution_ms": 40.17892199999551
+      },
+      "indexed_chunks": 24
+    },
+    "it": {
+      "query": "How can I reset a forgotten password?",
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "top_k": 3,
+      "min_similarity": -1.0,
+      "exact": true,
+      "results": [
+        {
+          "id": "80e3f7e2-0063-50ff-ba4b-908a70b1d626",
+          "text": "IT account support: Reset a forgotten password using the self-service\npassword portal. If multi-factor authentication is unavailable, contact the\nIT support desk and verify your identity. ",
+          "payload": {
+            "document_id": "phase44-pdf",
+            "chunk_id": "80e3f7e2-0063-50ff-ba4b-908a70b1d626",
+            "chunk_index": 2,
+            "total_chunks": 6,
+            "filename": "policies.pdf",
+            "file_type": "pdf",
+            "text": "IT account support: Reset a forgotten password using the self-service\npassword portal. If multi-factor authentication is unavailable, contact the\nIT support desk and verify your identity. ",
+            "content_hash": "83cfb8e0b170a5c45278259f61320265ff239dd31966bc444380e0f785084a02",
+            "chunk_size": 200,
+            "chunk_overlap": 40,
+            "chunking_strategy": "recursive",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768,
+            "metadata": {
+              "department": "Training",
+              "category": "policy"
+            },
+            "start_char": 0,
+            "end_char": 188,
+            "page_number": 3,
+            "id": "80e3f7e2-0063-50ff-ba4b-908a70b1d626"
+          },
+          "similarity": 0.787547,
+          "rank": 1,
+          "document_id": "phase44-pdf",
+          "chunk_id": "80e3f7e2-0063-50ff-ba4b-908a70b1d626"
+        },
+        {
+          "id": "d4e4cb99-e62d-5f0d-b19b-b103db47f85f",
+          "text": "prove requests before travel bookings.\n\nIT account support: Reset a forgotten password using the self-service password portal. ",
+          "payload": {
+            "document_id": "phase44-docx",
+            "chunk_id": "d4e4cb99-e62d-5f0d-b19b-b103db47f85f",
+            "chunk_index": 2,
+            "total_chunks": 6,
+            "filename": "policies.docx",
+            "file_type": "docx",
+            "text": "prove requests before travel bookings.\n\nIT account support: Reset a forgotten password using the self-service password portal. ",
+            "content_hash": "b8c1b9b6d90bbebd9e6236db84d8b5394f4cc6e22a369ff338c04615ab4257ff",
+            "chunk_size": 200,
+            "chunk_overlap": 40,
+            "chunking_strategy": "recursive",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768,
+            "metadata": {
+              "department": "Training",
+              "category": "policy"
+            },
+            "start_char": 191,
+            "end_char": 318,
+            "id": "d4e4cb99-e62d-5f0d-b19b-b103db47f85f"
+          },
+          "similarity": 0.7426994,
+          "rank": 2,
+          "document_id": "phase44-docx",
+          "chunk_id": "d4e4cb99-e62d-5f0d-b19b-b103db47f85f"
+        },
+        {
+          "id": "d40a2414-7be0-5cb5-a23e-e18ef5f6ef5f",
+          "text": "prove requests before travel bookings.\n\nIT account support: Reset a forgotten password using the self-service password portal. ",
+          "payload": {
+            "document_id": "phase44-txt",
+            "chunk_id": "d40a2414-7be0-5cb5-a23e-e18ef5f6ef5f",
+            "chunk_index": 2,
+            "total_chunks": 6,
+            "filename": "policies.txt",
+            "file_type": "txt",
+            "text": "prove requests before travel bookings.\n\nIT account support: Reset a forgotten password using the self-service password portal. ",
+            "content_hash": "b8c1b9b6d90bbebd9e6236db84d8b5394f4cc6e22a369ff338c04615ab4257ff",
+            "chunk_size": 200,
+            "chunk_overlap": 40,
+            "chunking_strategy": "recursive",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768,
+            "metadata": {
+              "department": "Training",
+              "category": "policy"
+            },
+            "start_char": 191,
+            "end_char": 318,
+            "id": "d40a2414-7be0-5cb5-a23e-e18ef5f6ef5f"
+          },
+          "similarity": 0.7426994,
+          "rank": 3,
+          "document_id": "phase44-txt",
+          "chunk_id": "d40a2414-7be0-5cb5-a23e-e18ef5f6ef5f"
+        }
+      ],
+      "metrics": {
+        "qdrant_ms": 6.6429539999717235,
+        "embedded_texts": 1,
+        "embedding": {
+          "execution_ms": 16.25597099996412,
+          "ollama_total_duration_ns": 15147621,
+          "ollama_load_duration_ns": 473448,
+          "ollama_prompt_eval_count": 14
+        },
+        "probe_embedded_texts": 0,
+        "probe_embedding": null,
+        "execution_ms": 23.03053400009958
+      },
+      "indexed_chunks": 24
+    },
+    "database": {
+      "query": "How should I back up MariaDB and verify recovery?",
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "top_k": 3,
+      "min_similarity": -1.0,
+      "exact": true,
+      "results": [
+        {
+          "id": "fec836f2-342d-5a7a-9073-9a1912a48b96",
+          "text": "Database administration: Back up MariaDB every night using mariadb-backup.\nEncrypt backup archives and keep them for thirty days. ",
+          "payload": {
+            "document_id": "phase44-pdf",
+            "chunk_id": "fec836f2-342d-5a7a-9073-9a1912a48b96",
+            "chunk_index": 4,
+            "total_chunks": 6,
+            "filename": "policies.pdf",
+            "file_type": "pdf",
+            "text": "Database administration: Back up MariaDB every night using mariadb-backup.\nEncrypt backup archives and keep them for thirty days. ",
+            "content_hash": "392425315b9e8ca5f8944579be61e33ac968adcb3bffd8ba70d9538fd654611a",
+            "chunk_size": 200,
+            "chunk_overlap": 40,
+            "chunking_strategy": "recursive",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768,
+            "metadata": {
+              "department": "Training",
+              "category": "policy"
+            },
+            "start_char": 0,
+            "end_char": 130,
+            "page_number": 4,
+            "id": "fec836f2-342d-5a7a-9073-9a1912a48b96"
+          },
+          "similarity": 0.81006587,
+          "rank": 1,
+          "document_id": "phase44-pdf",
+          "chunk_id": "fec836f2-342d-5a7a-9073-9a1912a48b96"
+        },
+        {
+          "id": "bf65adc7-6421-5e89-ba03-ce4da6f30cca",
+          "text": "Never share passwords with colleagues.\n\nDatabase administration: Back up MariaDB every night using mariadb-backup. Encrypt backup archives and keep them for thirty days. ",
+          "payload": {
+            "document_id": "phase44-docx",
+            "chunk_id": "bf65adc7-6421-5e89-ba03-ce4da6f30cca",
+            "chunk_index": 4,
+            "total_chunks": 6,
+            "filename": "policies.docx",
+            "file_type": "docx",
+            "text": "Never share passwords with colleagues.\n\nDatabase administration: Back up MariaDB every night using mariadb-backup. Encrypt backup archives and keep them for thirty days. ",
+            "content_hash": "555aa270a0fa081c8e61a435fd31e6967a8b0cd35b2106741e2ec1edce906e08",
+            "chunk_size": 200,
+            "chunk_overlap": 40,
+            "chunking_strategy": "recursive",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768,
+            "metadata": {
+              "department": "Training",
+              "category": "policy"
+            },
+            "start_char": 419,
+            "end_char": 589,
+            "id": "bf65adc7-6421-5e89-ba03-ce4da6f30cca"
+          },
+          "similarity": 0.790424,
+          "rank": 2,
+          "document_id": "phase44-docx",
+          "chunk_id": "bf65adc7-6421-5e89-ba03-ce4da6f30cca"
+        },
+        {
+          "id": "2f621b85-384a-501a-b924-d0ba352122e0",
+          "text": "Never share passwords with colleagues.\n\nDatabase administration: Back up MariaDB every night using mariadb-backup. Encrypt backup archives and keep them for thirty days. ",
+          "payload": {
+            "document_id": "phase44-txt",
+            "chunk_id": "2f621b85-384a-501a-b924-d0ba352122e0",
+            "chunk_index": 4,
+            "total_chunks": 6,
+            "filename": "policies.txt",
+            "file_type": "txt",
+            "text": "Never share passwords with colleagues.\n\nDatabase administration: Back up MariaDB every night using mariadb-backup. Encrypt backup archives and keep them for thirty days. ",
+            "content_hash": "555aa270a0fa081c8e61a435fd31e6967a8b0cd35b2106741e2ec1edce906e08",
+            "chunk_size": 200,
+            "chunk_overlap": 40,
+            "chunking_strategy": "recursive",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768,
+            "metadata": {
+              "department": "Training",
+              "category": "policy"
+            },
+            "start_char": 419,
+            "end_char": 589,
+            "id": "2f621b85-384a-501a-b924-d0ba352122e0"
+          },
+          "similarity": 0.790424,
+          "rank": 3,
+          "document_id": "phase44-txt",
+          "chunk_id": "2f621b85-384a-501a-b924-d0ba352122e0"
+        }
+      ],
+      "metrics": {
+        "qdrant_ms": 6.857502000002569,
+        "embedded_texts": 1,
+        "embedding": {
+          "execution_ms": 15.971282000009523,
+          "ollama_total_duration_ns": 15014201,
+          "ollama_load_duration_ns": 442717,
+          "ollama_prompt_eval_count": 17
+        },
+        "probe_embedded_texts": 0,
+        "probe_embedding": null,
+        "execution_ms": 22.93513300014638
+      },
+      "indexed_chunks": 24
+    }
+  },
+  "phase43_before": {
+    "exists": true,
+    "count": 6,
+    "sha256": "7976d210f30172b0b38eaf70a7f45c576c72cf20c73b5284c4aa277628745b89"
+  },
+  "qdrant": {
+    "title": "qdrant - vector search engine",
+    "version": "1.20.3",
+    "commit": "0e7061a7ad2e0660ca7507ad154eb2e95e6f51c6"
+  },
+  "models": {
+    "models": [
+      {
+        "name": "nomic-embed-text:latest",
+        "model": "nomic-embed-text:latest",
+        "modified_at": "2026-12-02T13:37:55.689202279+03:00",
+        "size": 274302450,
+        "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "nomic-bert",
+          "families": [
+            "nomic-bert"
+          ],
+          "parameter_size": "137M",
+          "quantization_level": "F16",
+          "context_length": 2048,
+          "embedding_length": 768,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "embedding"
+        ]
+      },
+      {
+        "name": "qwen2.5:3b",
+        "model": "qwen2.5:3b",
+        "modified_at": "2026-12-01T14:31:30.439622749+03:00",
+        "size": 1929912432,
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "3.1B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 2048,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion",
+          "tools"
+        ]
+      }
+    ]
+  },
+  "listing": {
+    "document_count": 4,
+    "chunk_count": 24,
+    "documents": [
+      {
+        "document_id": "phase44-docx",
+        "filename": "policies.docx",
+        "file_type": "docx",
+        "metadata": {
+          "department": "Training",
+          "category": "policy"
+        },
+        "chunk_count": 6
+      },
+      {
+        "document_id": "phase44-md",
+        "filename": "policies.md",
+        "file_type": "md",
+        "metadata": {
+          "department": "Training",
+          "category": "policy"
+        },
+        "chunk_count": 6
+      },
+      {
+        "document_id": "phase44-pdf",
+        "filename": "policies.pdf",
+        "file_type": "pdf",
+        "metadata": {
+          "department": "Training",
+          "category": "policy"
+        },
+        "chunk_count": 6
+      },
+      {
+        "document_id": "phase44-txt",
+        "filename": "policies.txt",
+        "file_type": "txt",
+        "metadata": {
+          "department": "Training",
+          "category": "policy"
+        },
+        "chunk_count": 6
+      }
+    ],
+    "next_offset": null,
+    "metrics": {
+      "qdrant_ms": 18.17633299992849,
+      "embedded_texts": 0,
+      "embedding": null,
+      "probe_embedded_texts": 0,
+      "probe_embedding": null,
+      "execution_ms": 18.26306999987537
+    }
+  },
+  "collection": {
+    "collection": "ai_knowledge_hub_chunks",
+    "status": "green",
+    "count": 24,
+    "distance": "Cosine",
+    "schema_version": 1,
+    "requested_model": "nomic-embed-text",
+    "embedding_model": "nomic-embed-text",
+    "dimensions": 768,
+    "document_prefix": "search_document: ",
+    "query_prefix": "search_query: ",
+    "kind": "document_chunks",
+    "metrics": {
+      "qdrant_ms": 3.9451079999253125,
+      "embedded_texts": 0,
+      "embedding": null,
+      "probe_embedded_texts": 0,
+      "probe_embedding": null,
+      "execution_ms": 3.9659750000282656
+    }
+  },
+  "filtered_search": {
+    "query": "password reset",
+    "model": "nomic-embed-text",
+    "dimensions": 768,
+    "top_k": 1,
+    "min_similarity": -1.0,
+    "exact": false,
+    "results": [
+      {
+        "id": "80e3f7e2-0063-50ff-ba4b-908a70b1d626",
+        "text": "IT account support: Reset a forgotten password using the self-service\npassword portal. If multi-factor authentication is unavailable, contact the\nIT support desk and verify your identity. ",
+        "payload": {
+          "document_id": "phase44-pdf",
+          "chunk_id": "80e3f7e2-0063-50ff-ba4b-908a70b1d626",
+          "chunk_index": 2,
+          "total_chunks": 6,
+          "filename": "policies.pdf",
+          "file_type": "pdf",
+          "text": "IT account support: Reset a forgotten password using the self-service\npassword portal. If multi-factor authentication is unavailable, contact the\nIT support desk and verify your identity. ",
+          "content_hash": "83cfb8e0b170a5c45278259f61320265ff239dd31966bc444380e0f785084a02",
+          "chunk_size": 200,
+          "chunk_overlap": 40,
+          "chunking_strategy": "recursive",
+          "embedding_model": "nomic-embed-text",
+          "dimensions": 768,
+          "metadata": {
+            "department": "Training",
+            "category": "policy"
+          },
+          "start_char": 0,
+          "end_char": 188,
+          "page_number": 3,
+          "id": "80e3f7e2-0063-50ff-ba4b-908a70b1d626"
+        },
+        "similarity": 0.7550458,
+        "rank": 1,
+        "document_id": "phase44-pdf",
+        "chunk_id": "80e3f7e2-0063-50ff-ba4b-908a70b1d626"
+      }
+    ],
+    "metrics": {
+      "qdrant_ms": 7.308527000077447,
+      "embedded_texts": 1,
+      "embedding": {
+        "execution_ms": 15.164041999923938,
+        "ollama_total_duration_ns": 14294614,
+        "ollama_load_duration_ns": 420641,
+        "ollama_prompt_eval_count": 8
+      },
+      "probe_embedded_texts": 0,
+      "probe_embedding": null,
+      "execution_ms": 22.608685000022888
+    },
+    "indexed_chunks": 24
+  },
+  "update_initial": {
+    "document_id": "verification-ce2d5cca2ab34ef7ab02825b492cb853",
+    "total_chunks": 3,
+    "reused_embeddings": 0,
+    "removed_chunks": 0,
+    "dimensions": 768,
+    "embedding_model": "nomic-embed-text",
+    "warnings": [],
+    "metrics": {
+      "qdrant_ms": 9.476287999859778,
+      "embedded_texts": 3,
+      "embedding": null,
+      "probe_embedded_texts": 0,
+      "probe_embedding": null,
+      "embedding_batches": [
+        {
+          "execution_ms": 83.03965999994034,
+          "ollama_total_duration_ns": 81678751,
+          "ollama_load_duration_ns": 450802,
+          "ollama_prompt_eval_count": 160
+        }
+      ],
+      "execution_ms": 92.74572499998612
+    }
+  },
+  "update": {
+    "document_id": "verification-ce2d5cca2ab34ef7ab02825b492cb853",
+    "total_chunks": 1,
+    "reused_embeddings": 0,
+    "removed_chunks": 3,
+    "dimensions": 768,
+    "embedding_model": "nomic-embed-text",
+    "warnings": [],
+    "metrics": {
+      "qdrant_ms": 22.064794000243637,
+      "embedded_texts": 1,
+      "embedding": null,
+      "probe_embedded_texts": 0,
+      "probe_embedding": null,
+      "embedding_batches": [
+        {
+          "execution_ms": 15.786762000061572,
+          "ollama_total_duration_ns": 14794655,
+          "ollama_load_duration_ns": 533500,
+          "ollama_prompt_eval_count": 11
+        }
+      ],
+      "execution_ms": 38.0620660000659
+    }
+  },
+  "context_limit": {
+    "status": 502,
+    "error": "Ollama rejected the input; check model support and context length",
+    "existing_text": "Updated IT password policy."
+  },
+  "delete": {
+    "deleted_document": "verification-ce2d5cca2ab34ef7ab02825b492cb853",
+    "deleted_chunks": 1,
+    "metrics": {
+      "qdrant_ms": 19.83697900027437,
+      "embedded_texts": 0,
+      "embedding": null,
+      "probe_embedded_texts": 0,
+      "probe_embedding": null,
+      "execution_ms": 19.902858000023116
+    }
+  },
+  "phase43_after": {
+    "exists": true,
+    "count": 6,
+    "sha256": "7976d210f30172b0b38eaf70a7f45c576c72cf20c73b5284c4aa277628745b89"
+  },
+  "fresh_service": {
+    "document_count": 4,
+    "chunk_count": 24,
+    "documents": [
+      {
+        "document_id": "phase44-docx",
+        "filename": "policies.docx",
+        "file_type": "docx",
+        "metadata": {
+          "department": "Training",
+          "category": "policy"
+        },
+        "chunk_count": 6
+      },
+      {
+        "document_id": "phase44-md",
+        "filename": "policies.md",
+        "file_type": "md",
+        "metadata": {
+          "department": "Training",
+          "category": "policy"
+        },
+        "chunk_count": 6
+      },
+      {
+        "document_id": "phase44-pdf",
+        "filename": "policies.pdf",
+        "file_type": "pdf",
+        "metadata": {
+          "department": "Training",
+          "category": "policy"
+        },
+        "chunk_count": 6
+      },
+      {
+        "document_id": "phase44-txt",
+        "filename": "policies.txt",
+        "file_type": "txt",
+        "metadata": {
+          "department": "Training",
+          "category": "policy"
+        },
+        "chunk_count": 6
+      }
+    ],
+    "next_offset": null,
+    "metrics": {
+      "qdrant_ms": 5.617283999981737,
+      "embedded_texts": 0,
+      "embedding": null,
+      "probe_embedded_texts": 1,
+      "probe_embedding": {
+        "execution_ms": 17.46242700005496,
+        "ollama_total_duration_ns": 15924881,
+        "ollama_load_duration_ns": 511124,
+        "ollama_prompt_eval_count": 13
+      },
+      "execution_ms": 23.236951999933808
+    }
+  },
+  "fresh_service_reuse": {
+    "document_id": "phase44-txt",
+    "total_chunks": 6,
+    "reused_embeddings": 6,
+    "removed_chunks": 0,
+    "dimensions": 768,
+    "embedding_model": "nomic-embed-text",
+    "warnings": [],
+    "metrics": {
+      "qdrant_ms": 3.4410439998282527,
+      "embedded_texts": 0,
+      "embedding": null,
+      "probe_embedded_texts": 0,
+      "probe_embedding": null,
+      "embedding_batches": [],
+      "execution_ms": 3.6076390001653635
+    }
+  },
+  "api": {
+    "preview/text": {
+      "document_id": "preview",
+      "filename": "policies.pdf",
+      "file_type": "pdf",
+      "pages": [
+        {
+          "text": "Fictional Knowledge Hub policies\n",
+          "page_number": 1
+        },
+        {
+          "text": "HR leave policy: Employees receive twenty paid vacation days per year.\nRequest leave through the HR portal at least five working days in advance.\nManagers approve requests before travel bookings.\n",
+          "page_number": 2
+        },
+        {
+          "text": "IT account support: Reset a forgotten password using the self-service\npassword portal. If multi-factor authentication is unavailable, contact the\nIT support desk and verify your identity. Never share passwords with\ncolleagues.\n",
+          "page_number": 3
+        },
+        {
+          "text": "Database administration: Back up MariaDB every night using mariadb-backup.\nEncrypt backup archives and keep them for thirty days. Test restoration\nmonthly on an isolated server before relying on a backup.\n",
+          "page_number": 4
+        }
+      ],
+      "warnings": []
+    },
+    "preview/chunks": {
+      "document": {
+        "document_id": "preview",
+        "filename": "policies.pdf",
+        "file_type": "pdf",
+        "pages": [
+          {
+            "text": "Fictional Knowledge Hub policies\n",
+            "page_number": 1
+          },
+          {
+            "text": "HR leave policy: Employees receive twenty paid vacation days per year.\nRequest leave through the HR portal at least five working days in advance.\nManagers approve requests before travel bookings.\n",
+            "page_number": 2
+          },
+          {
+            "text": "IT account support: Reset a forgotten password using the self-service\npassword portal. If multi-factor authentication is unavailable, contact the\nIT support desk and verify your identity. Never share passwords with\ncolleagues.\n",
+            "page_number": 3
+          },
+          {
+            "text": "Database administration: Back up MariaDB every night using mariadb-backup.\nEncrypt backup archives and keep them for thirty days. Test restoration\nmonthly on an isolated server before relying on a backup.\n",
+            "page_number": 4
+          }
+        ],
+        "warnings": []
+      },
+      "options": {
+        "chunk_size": 200,
+        "chunk_overlap": 40,
+        "chunking_strategy": "recursive"
+      },
+      "chunks": [
+        {
+          "chunk_index": 0,
+          "text": "Fictional Knowledge Hub policies\n",
+          "page_number": 1,
+          "start_char": 0,
+          "end_char": 33
+        },
+        {
+          "chunk_index": 1,
+          "text": "HR leave policy: Employees receive twenty paid vacation days per year.\nRequest leave through the HR portal at least five working days in advance.\nManagers approve requests before travel bookings.\n",
+          "page_number": 2,
+          "start_char": 0,
+          "end_char": 196
+        },
+        {
+          "chunk_index": 2,
+          "text": "IT account support: Reset a forgotten password using the self-service\npassword portal. If multi-factor authentication is unavailable, contact the\nIT support desk and verify your identity. ",
+          "page_number": 3,
+          "start_char": 0,
+          "end_char": 188
+        },
+        {
+          "chunk_index": 3,
+          "text": " support desk and verify your identity. Never share passwords with\ncolleagues.\n",
+          "page_number": 3,
+          "start_char": 148,
+          "end_char": 227
+        },
+        {
+          "chunk_index": 4,
+          "text": "Database administration: Back up MariaDB every night using mariadb-backup.\nEncrypt backup archives and keep them for thirty days. ",
+          "page_number": 4,
+          "start_char": 0,
+          "end_char": 130
+        },
+        {
+          "chunk_index": 5,
+          "text": "archives and keep them for thirty days. Test restoration\nmonthly on an isolated server before relying on a backup.\n",
+          "page_number": 4,
+          "start_char": 90,
+          "end_char": 205
+        }
+      ]
+    },
+    "search": {
+      "query": "How do I reset my password?",
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "top_k": 1,
+      "min_similarity": -1.0,
+      "exact": false,
+      "results": [
+        {
+          "id": "80e3f7e2-0063-50ff-ba4b-908a70b1d626",
+          "text": "IT account support: Reset a forgotten password using the self-service\npassword portal. If multi-factor authentication is unavailable, contact the\nIT support desk and verify your identity. ",
+          "payload": {
+            "document_id": "phase44-pdf",
+            "chunk_id": "80e3f7e2-0063-50ff-ba4b-908a70b1d626",
+            "chunk_index": 2,
+            "total_chunks": 6,
+            "filename": "policies.pdf",
+            "file_type": "pdf",
+            "text": "IT account support: Reset a forgotten password using the self-service\npassword portal. If multi-factor authentication is unavailable, contact the\nIT support desk and verify your identity. ",
+            "content_hash": "83cfb8e0b170a5c45278259f61320265ff239dd31966bc444380e0f785084a02",
+            "chunk_size": 200,
+            "chunk_overlap": 40,
+            "chunking_strategy": "recursive",
+            "embedding_model": "nomic-embed-text",
+            "dimensions": 768,
+            "metadata": {
+              "department": "Training",
+              "category": "policy"
+            },
+            "start_char": 0,
+            "end_char": 188,
+            "page_number": 3,
+            "id": "80e3f7e2-0063-50ff-ba4b-908a70b1d626"
+          },
+          "similarity": 0.7962581,
+          "rank": 1,
+          "document_id": "phase44-pdf",
+          "chunk_id": "80e3f7e2-0063-50ff-ba4b-908a70b1d626"
+        }
+      ],
+      "metrics": {
+        "qdrant_ms": 7.631436000110625,
+        "embedded_texts": 1,
+        "embedding": {
+          "execution_ms": 15.476913000156856,
+          "ollama_total_duration_ns": 14629215,
+          "ollama_load_duration_ns": 378617,
+          "ollama_prompt_eval_count": 13
+        },
+        "probe_embedded_texts": 1,
+        "probe_embedding": {
+          "execution_ms": 16.854367999940223,
+          "ollama_total_duration_ns": 15340565,
+          "ollama_load_duration_ns": 483423,
+          "ollama_prompt_eval_count": 13
+        },
+        "execution_ms": 40.145510000002105
+      },
+      "indexed_chunks": 24
+    }
+  }
+}

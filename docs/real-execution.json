@@ -1,0 +1,89 @@
+{
+  "recorded_at_utc": "2026-12-02T10:32:41.519878+00:00",
+  "kind": "Real Ollama execution, not automated mocked tests",
+  "checks": {
+    "single_embedding.py": {
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "vector_count": 1,
+      "first_coordinates": [
+        -0.010676519,
+        0.026000509,
+        -0.10854714,
+        -0.014720802,
+        0.007746144
+      ],
+      "metrics": {
+        "execution_ms": 20.043947000885964,
+        "ollama_total_duration_ns": 16400660,
+        "ollama_load_duration_ns": 585519,
+        "ollama_prompt_eval_count": 7
+      }
+    },
+    "batch_embeddings.py": {
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "vector_count": 2,
+      "first_coordinates": [
+        -0.010676519,
+        0.026000509,
+        -0.10854714,
+        -0.014720802,
+        0.007746144
+      ],
+      "metrics": {
+        "execution_ms": 34.84749800009013,
+        "ollama_total_duration_ns": 31436128,
+        "ollama_load_duration_ns": 926990,
+        "ollama_prompt_eval_count": 16
+      }
+    },
+    "GET /health": {
+      "status": "ok",
+      "service": "ai-knowledge-hub",
+      "check": "liveness"
+    },
+    "POST /api/v1/embeddings": {
+      "status": 200,
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "vector_count": 1,
+      "first_coordinates": [
+        -0.010676519,
+        0.026000509,
+        -0.10854714,
+        -0.014720802,
+        0.007746144
+      ],
+      "metrics": {
+        "execution_ms": 18.720727999607334,
+        "ollama_total_duration_ns": 15672974,
+        "ollama_load_duration_ns": 650667,
+        "ollama_prompt_eval_count": 7
+      }
+    },
+    "POST /api/v1/embeddings/batch": {
+      "status": 200,
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "vector_count": 2,
+      "first_coordinates": [
+        0.019177025,
+        0.0024433876,
+        -0.14303572,
+        -0.018809045,
+        0.051859893
+      ],
+      "metrics": {
+        "execution_ms": 28.54328200010059,
+        "ollama_total_duration_ns": 27285791,
+        "ollama_load_duration_ns": 461065,
+        "ollama_prompt_eval_count": 8
+      }
+    },
+    "blank_input": {
+      "status": 422
+    },
+    "ollama_ps": "NAME                       ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nnomic-embed-text:latest    0a109f422b47    389 MB    100% CPU     2048       llamacpp    4 minutes from now    \n"
+  }
+}

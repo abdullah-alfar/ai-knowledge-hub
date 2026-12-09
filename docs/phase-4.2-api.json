@@ -1,0 +1,213 @@
+{
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "service": "ai-knowledge-hub",
+      "check": "liveness"
+    }
+  },
+  "initial_empty": {
+    "status": 200,
+    "body": {
+      "model": null,
+      "dimensions": null,
+      "count": 0,
+      "documents": []
+    }
+  },
+  "index": {
+    "status": 200,
+    "body": {
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "count": 6,
+      "documents": [
+        {
+          "text": "HR policy: Employees receive 20 days of paid annual leave. Submit vacation requests to your manager at least two weeks before the planned absence.",
+          "id": "hr-leave"
+        },
+        {
+          "text": "HR policy: Remote work is permitted two days per week with manager approval. Record your work location in the employee portal.",
+          "id": "hr-remote"
+        },
+        {
+          "text": "IT support: To reset a forgotten password, open the company identity portal, choose Forgot password, and verify your identity with multi-factor authentication.",
+          "id": "it-password"
+        },
+        {
+          "text": "IT support: For remote access, install the company VPN client, sign in with your work account, and approve the multi-factor authentication prompt. Contact the help desk if the connection fails.",
+          "id": "it-vpn"
+        },
+        {
+          "text": "Database administration: Back up MariaDB daily using mariadb-dump. Store encrypted backups separately from the database server and regularly test restoration.",
+          "id": "db-backup"
+        },
+        {
+          "text": "Database administration: Investigate slow MariaDB queries using the slow query log and EXPLAIN. Review indexes and query execution plans before changing the database configuration.",
+          "id": "db-performance"
+        }
+      ],
+      "reused_documents": 0,
+      "metrics": {
+        "execution_ms": 135.96576200143318,
+        "similarity_ms": null,
+        "embedded_texts": 6,
+        "embedding": {
+          "execution_ms": 135.8200040012889,
+          "ollama_total_duration_ns": 130385734,
+          "ollama_load_duration_ns": 1017204,
+          "ollama_prompt_eval_count": 216
+        }
+      }
+    }
+  },
+  "reuse": {
+    "status": 200,
+    "body": {
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "count": 6,
+      "documents": [
+        {
+          "text": "HR policy: Employees receive 20 days of paid annual leave. Submit vacation requests to your manager at least two weeks before the planned absence.",
+          "id": "hr-leave"
+        },
+        {
+          "text": "HR policy: Remote work is permitted two days per week with manager approval. Record your work location in the employee portal.",
+          "id": "hr-remote"
+        },
+        {
+          "text": "IT support: To reset a forgotten password, open the company identity portal, choose Forgot password, and verify your identity with multi-factor authentication.",
+          "id": "it-password"
+        },
+        {
+          "text": "IT support: For remote access, install the company VPN client, sign in with your work account, and approve the multi-factor authentication prompt. Contact the help desk if the connection fails.",
+          "id": "it-vpn"
+        },
+        {
+          "text": "Database administration: Back up MariaDB daily using mariadb-dump. Store encrypted backups separately from the database server and regularly test restoration.",
+          "id": "db-backup"
+        },
+        {
+          "text": "Database administration: Investigate slow MariaDB queries using the slow query log and EXPLAIN. Review indexes and query execution plans before changing the database configuration.",
+          "id": "db-performance"
+        }
+      ],
+      "reused_documents": 6,
+      "metrics": {
+        "execution_ms": 0.0291539981844835,
+        "similarity_ms": null,
+        "embedded_texts": 0,
+        "embedding": null
+      }
+    }
+  },
+  "listing": {
+    "status": 200,
+    "body": {
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "count": 6,
+      "documents": [
+        {
+          "text": "HR policy: Employees receive 20 days of paid annual leave. Submit vacation requests to your manager at least two weeks before the planned absence.",
+          "id": "hr-leave"
+        },
+        {
+          "text": "HR policy: Remote work is permitted two days per week with manager approval. Record your work location in the employee portal.",
+          "id": "hr-remote"
+        },
+        {
+          "text": "IT support: To reset a forgotten password, open the company identity portal, choose Forgot password, and verify your identity with multi-factor authentication.",
+          "id": "it-password"
+        },
+        {
+          "text": "IT support: For remote access, install the company VPN client, sign in with your work account, and approve the multi-factor authentication prompt. Contact the help desk if the connection fails.",
+          "id": "it-vpn"
+        },
+        {
+          "text": "Database administration: Back up MariaDB daily using mariadb-dump. Store encrypted backups separately from the database server and regularly test restoration.",
+          "id": "db-backup"
+        },
+        {
+          "text": "Database administration: Investigate slow MariaDB queries using the slow query log and EXPLAIN. Review indexes and query execution plans before changing the database configuration.",
+          "id": "db-performance"
+        }
+      ]
+    }
+  },
+  "search": {
+    "status": 200,
+    "body": {
+      "query": "How do I recover my account password?",
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "indexed_documents": 6,
+      "top_k": 2,
+      "min_similarity": 0.7,
+      "results": [
+        {
+          "text": "IT support: To reset a forgotten password, open the company identity portal, choose Forgot password, and verify your identity with multi-factor authentication.",
+          "id": "it-password",
+          "similarity": 0.7523481270112291,
+          "rank": 1
+        }
+      ],
+      "metrics": {
+        "execution_ms": 19.86808000219753,
+        "similarity_ms": 2.3768330029270146,
+        "embedded_texts": 1,
+        "embedding": {
+          "execution_ms": 17.430837997380877,
+          "ollama_total_duration_ns": 16211584,
+          "ollama_load_duration_ns": 660175,
+          "ollama_prompt_eval_count": 14
+        }
+      }
+    }
+  },
+  "compare": {
+    "status": 200,
+    "body": {
+      "model": "nomic-embed-text",
+      "dimensions": 768,
+      "similarity": 0.8428536803082128,
+      "metrics": {
+        "execution_ms": 30.37700999993831,
+        "similarity_ms": 0.4206369994790293,
+        "embedded_texts": 2,
+        "embedding": {
+          "execution_ms": 29.915195002104156,
+          "ollama_total_duration_ns": 28715158,
+          "ollama_load_duration_ns": 470848,
+          "ollama_prompt_eval_count": 19
+        }
+      }
+    }
+  },
+  "clear": {
+    "status": 200,
+    "body": {
+      "cleared_documents": 6
+    }
+  },
+  "empty_search": {
+    "status": 200,
+    "body": {
+      "query": "password",
+      "model": null,
+      "dimensions": null,
+      "indexed_documents": 0,
+      "top_k": 3,
+      "min_similarity": -1.0,
+      "results": [],
+      "metrics": {
+        "execution_ms": 0.0021810010366607457,
+        "similarity_ms": null,
+        "embedded_texts": 0,
+        "embedding": null
+      }
+    }
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "verified_at_utc": "2026-12-02T12:13:22.332856+00:00",
+  "runtime": "native Qdrant; no Docker",
+  "qdrant_pid_before_restart": 120570,
+  "qdrant_pid_after_restart": 121793,
+  "uvicorn_pid_before_restart": 122131,
+  "uvicorn_pid_after_restart": 123989,
+  "same_storage_path": "qdrant/storage",
+  "all_six_content_hashes_unchanged": true,
+  "collection_after_python_restart": {
+    "collection": "ai_knowledge_hub",
+    "status": "green",
+    "count": 6,
+    "distance": "Cosine",
+    "schema_version": 1,
+    "requested_model": "nomic-embed-text",
+    "embedding_model": "nomic-embed-text",
+    "dimensions": 768,
+    "document_prefix": "search_document: ",
+    "query_prefix": "search_query: ",
+    "metrics": {
+      "qdrant_ms": 10.308610002539353,
+      "embedded_texts": 0,
+      "embedding": null,
+      "probe_embedded_texts": 1,
+      "probe_embedding": {
+        "execution_ms": 17.473332001827657,
+        "ollama_total_duration_ns": 16183750,
+        "ollama_load_duration_ns": 494582,
+        "ollama_prompt_eval_count": 13
+      },
+      "execution_ms": 27.88935200078413
+    }
+  },
+  "reuse_after_python_restart": {
+    "collection": "ai_knowledge_hub",
+    "indexed_documents": 6,
+    "reused_embeddings": 6,
+    "metadata_updates": 0,
+    "documents": [
+      {
+        "text": "HR policy: Employees receive 20 days of paid annual leave. Submit vacation requests to your manager at least two weeks before the planned absence.",
+        "id": "hr-leave",
+        "metadata": {
+          "department": "HR",
+          "category": "policy"
+        },
+        "content_hash": "e579ab0919b37efcb7ab630d50b2f0f4e4cc641bc4144e127b869f80de92455a",
+        "embedding_model": "nomic-embed-text",
+        "dimensions": 768
+      },
+      {
+        "text": "HR policy: Remote work is permitted two days per week with manager approval. Record your work location in the employee portal.",
+        "id": "hr-remote",
+        "metadata": {
+          "department": "HR",
+          "category": "policy"
+        },
+        "content_hash": "a15e4d71025563324bc97f3332f40143a7604a69df2ee4e652203d12e3310c25",
+        "embedding_model": "nomic-embed-text",
+        "dimensions": 768
+      },
+      {
+        "text": "IT support: To reset a forgotten password, open the company identity portal, choose Forgot password, and verify your identity with multi-factor authentication.",
+        "id": "it-password",
+        "metadata": {
+          "department": "IT",
+          "category": "support"
+        },
+        "content_hash": "12e34df9e775b8c37af48e1144009d61798b1435d075a7456ea4ed60b5d55fa5",
+        "embedding_model": "nomic-embed-text",
+        "dimensions": 768
+      },
+      {
+        "text": "IT support: For remote access, install the company VPN client, sign in with your work account, and approve the multi-factor authentication prompt. Contact the help desk if the connection fails.",
+        "id": "it-vpn",
+        "metadata": {
+          "department": "IT",
+          "category": "support"
+        },
+        "content_hash": "80815542ee3461e6de4e06b86a74115600bfb8142725e6b905839951acb85e0b",
+        "embedding_model": "nomic-embed-text",
+        "dimensions": 768
+      },
+      {
+        "text": "Database administration: Back up MariaDB daily using mariadb-dump. Store encrypted backups separately from the database server and regularly test restoration.",
+        "id": "db-backup",
+        "metadata": {
+          "department": "Database",
+          "category": "administration"
+        },
+        "content_hash": "c605a2fcac1de23d381cae2754f0cc30b32a324c7297a8ece79018bb66656894",
+        "embedding_model": "nomic-embed-text",
+        "dimensions": 768
+      },
+      {
+        "text": "Database administration: Investigate slow MariaDB queries using the slow query log and EXPLAIN. Review indexes and query execution plans before changing the database configuration.",
+        "id": "db-performance",
+        "metadata": {
+          "department": "Database",
+          "category": "administration"
+        },
+        "content_hash": "7e3a51c010bf23f6e4504f2b8a487904c273995eccb916c6a707c4476a06dc37",
+        "embedding_model": "nomic-embed-text",
+        "dimensions": 768
+      }
+    ],
+    "metrics": {
+      "qdrant_ms": 4.3636759983201046,
+      "embedded_texts": 0,
+      "embedding": null,
+      "probe_embedded_texts": 0,
+      "probe_embedding": null,
+      "execution_ms": 4.572791000100551
+    }
+  },
+  "search_after_python_restart": {
+    "query": "How do I recover my account password?",
+    "model": "nomic-embed-text",
+    "dimensions": 768,
+    "indexed_documents": 6,
+    "top_k": 3,
+    "min_similarity": -1.0,
+    "exact": false,
+    "results": [
+      {
+        "id": "it-password",
+        "text": "IT support: To reset a forgotten password, open the company identity portal, choose Forgot password, and verify your identity with multi-factor authentication.",
+        "payload": {
+          "text": "IT support: To reset a forgotten password, open the company identity portal, choose Forgot password, and verify your identity with multi-factor authentication.",
+          "id": "it-password",
+          "metadata": {
+            "department": "IT",
+            "category": "support"
+          },
+          "content_hash": "12e34df9e775b8c37af48e1144009d61798b1435d075a7456ea4ed60b5d55fa5",
+          "embedding_model": "nomic-embed-text",
+          "dimensions": 768
+        },
+        "similarity": 0.75234854,
+        "rank": 1
+      },
+      {
+        "id": "it-vpn",
+        "text": "IT support: For remote access, install the company VPN client, sign in with your work account, and approve the multi-factor authentication prompt. Contact the help desk if the connection fails.",
+        "payload": {
+          "text": "IT support: For remote access, install the company VPN client, sign in with your work account, and approve the multi-factor authentication prompt. Contact the help desk if the connection fails.",
+          "id": "it-vpn",
+          "metadata": {
+            "department": "IT",
+            "category": "support"
+          },
+          "content_hash": "80815542ee3461e6de4e06b86a74115600bfb8142725e6b905839951acb85e0b",
+          "embedding_model": "nomic-embed-text",
+          "dimensions": 768
+        },
+        "similarity": 0.6348637,
+        "rank": 2
+      },
+      {
+        "id": "db-backup",
+        "text": "Database administration: Back up MariaDB daily using mariadb-dump. Store encrypted backups separately from the database server and regularly test restoration.",
+        "payload": {
+          "text": "Database administration: Back up MariaDB daily using mariadb-dump. Store encrypted backups separately from the database server and regularly test restoration.",
+          "id": "db-backup",
+          "metadata": {
+            "department": "Database",
+            "category": "administration"
+          },
+          "content_hash": "c605a2fcac1de23d381cae2754f0cc30b32a324c7297a8ece79018bb66656894",
+          "embedding_model": "nomic-embed-text",
+          "dimensions": 768
+        },
+        "similarity": 0.611842,
+        "rank": 3
+      }
+    ],
+    "metrics": {
+      "qdrant_ms": 6.595079004910076,
+      "embedded_texts": 1,
+      "embedding": {
+        "execution_ms": 18.597350997879403,
+        "ollama_total_duration_ns": 17644988,
+        "ollama_load_duration_ns": 406564,
+        "ollama_prompt_eval_count": 14
+      },
+      "probe_embedded_texts": 0,
+      "probe_embedding": null,
+      "execution_ms": 25.32954799971776
+    }
+  },
+  "container_restart_tested": false
+}

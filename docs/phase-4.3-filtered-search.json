@@ -1,0 +1,63 @@
+{
+  "query": "How do I save a copy of the MariaDB database?",
+  "model": "nomic-embed-text",
+  "dimensions": 768,
+  "indexed_documents": 6,
+  "top_k": 3,
+  "min_similarity": -1.0,
+  "exact": false,
+  "results": [
+    {
+      "id": "db-backup",
+      "text": "Database administration: Back up MariaDB daily using mariadb-dump. Store encrypted backups separately from the database server and regularly test restoration.",
+      "payload": {
+        "text": "Database administration: Back up MariaDB daily using mariadb-dump. Store encrypted backups separately from the database server and regularly test restoration.",
+        "id": "db-backup",
+        "metadata": {
+          "department": "Database",
+          "category": "administration"
+        },
+        "content_hash": "c605a2fcac1de23d381cae2754f0cc30b32a324c7297a8ece79018bb66656894",
+        "embedding_model": "nomic-embed-text",
+        "dimensions": 768
+      },
+      "similarity": 0.78425646,
+      "rank": 1
+    },
+    {
+      "id": "db-performance",
+      "text": "Database administration: Investigate slow MariaDB queries using the slow query log and EXPLAIN. Review indexes and query execution plans before changing the database configuration.",
+      "payload": {
+        "text": "Database administration: Investigate slow MariaDB queries using the slow query log and EXPLAIN. Review indexes and query execution plans before changing the database configuration.",
+        "id": "db-performance",
+        "metadata": {
+          "department": "Database",
+          "category": "administration"
+        },
+        "content_hash": "7e3a51c010bf23f6e4504f2b8a487904c273995eccb916c6a707c4476a06dc37",
+        "embedding_model": "nomic-embed-text",
+        "dimensions": 768
+      },
+      "similarity": 0.6476935,
+      "rank": 2
+    }
+  ],
+  "metrics": {
+    "qdrant_ms": 17.705261998344213,
+    "embedded_texts": 1,
+    "embedding": {
+      "execution_ms": 19.040205999772297,
+      "ollama_total_duration_ns": 17898896,
+      "ollama_load_duration_ns": 496553,
+      "ollama_prompt_eval_count": 18
+    },
+    "probe_embedded_texts": 1,
+    "probe_embedding": {
+      "execution_ms": 18.311990999791306,
+      "ollama_total_duration_ns": 16986942,
+      "ollama_load_duration_ns": 483054,
+      "ollama_prompt_eval_count": 13
+    },
+    "execution_ms": 55.32685700018192
+  }
+}

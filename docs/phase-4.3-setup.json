@@ -1,0 +1,25 @@
+{
+  "collection": "ai_knowledge_hub",
+  "status": "green",
+  "count": 0,
+  "distance": "Cosine",
+  "schema_version": 1,
+  "requested_model": "nomic-embed-text",
+  "embedding_model": "nomic-embed-text",
+  "dimensions": 768,
+  "document_prefix": "search_document: ",
+  "query_prefix": "search_query: ",
+  "metrics": {
+    "qdrant_ms": 92.65577099722577,
+    "embedded_texts": 0,
+    "embedding": null,
+    "probe_embedded_texts": 1,
+    "probe_embedding": {
+      "execution_ms": 534.1159180024988,
+      "ollama_total_duration_ns": 532592711,
+      "ollama_load_duration_ns": 511868701,
+      "ollama_prompt_eval_count": 13
+    },
+    "execution_ms": 626.9015799989575
+  }
+}

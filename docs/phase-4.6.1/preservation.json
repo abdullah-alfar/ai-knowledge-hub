@@ -1,0 +1,33 @@
+{
+  "star_charts": {
+    "before_points": 5,
+    "after_points": 5,
+    "all_points_payloads_vectors_unchanged": true
+  },
+  "ai_knowledge_hub": {
+    "before_points": 6,
+    "after_points": 6,
+    "all_points_payloads_vectors_unchanged": true
+  },
+  "ai_knowledge_hub_chunks": {
+    "before_points": 4,
+    "after_points": 4,
+    "all_points_payloads_vectors_unchanged": true
+  },
+  "laravel_original_record_ids_verified": {
+    "users": [
+      1,
+      2
+    ],
+    "conversations": [
+      1,
+      2
+    ],
+    "messages": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

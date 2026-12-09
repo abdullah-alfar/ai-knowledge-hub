@@ -1,0 +1,35 @@
+{
+    "database_version": "10.11.20-MariaDB-ubu2404",
+    "database": "ai_knowledge_hub",
+    "remaining_document_rows": 0,
+    "messages": [
+        {
+            "id": 1,
+            "role": "user",
+            "status": "completed",
+            "model": null,
+            "prompt_version": null
+        },
+        {
+            "id": 2,
+            "role": "assistant",
+            "status": "answered",
+            "model": "qwen2.5:3b",
+            "prompt_version": "grounded-policy-qa@1.0.2"
+        }
+    ],
+    "sources": [
+        {
+            "message_id": 2,
+            "source_id": 1,
+            "document_id": "1354df11-7b2c-4d30-9b49-0beb91013ad0",
+            "chunk_id": "30c418fe-c103-5723-95d0-f6071aea1921",
+            "similarity": 0.8605713,
+            "filename": "policies.pdf",
+            "page_number": 2
+        }
+    ],
+    "private_original_exists": false,
+    "remaining_jobs": 0,
+    "failed_jobs": 0
+}

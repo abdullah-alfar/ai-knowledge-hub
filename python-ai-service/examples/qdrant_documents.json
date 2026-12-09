@@ -1,0 +1,52 @@
+{
+  "documents": [
+    {
+      "id": "hr-leave",
+      "text": "HR policy: Employees receive 20 days of paid annual leave. Submit vacation requests to your manager at least two weeks before the planned absence.",
+      "metadata": {
+        "department": "HR",
+        "category": "policy"
+      }
+    },
+    {
+      "id": "hr-remote",
+      "text": "HR policy: Remote work is permitted two days per week with manager approval. Record your work location in the employee portal.",
+      "metadata": {
+        "department": "HR",
+        "category": "policy"
+      }
+    },
+    {
+      "id": "it-password",
+      "text": "IT support: To reset a forgotten password, open the company identity portal, choose Forgot password, and verify your identity with multi-factor authentication.",
+      "metadata": {
+        "department": "IT",
+        "category": "support"
+      }
+    },
+    {
+      "id": "it-vpn",
+      "text": "IT support: For remote access, install the company VPN client, sign in with your work account, and approve the multi-factor authentication prompt. Contact the help desk if the connection fails.",
+      "metadata": {
+        "department": "IT",
+        "category": "support"
+      }
+    },
+    {
+      "id": "db-backup",
+      "text": "Database administration: Back up MariaDB daily using mariadb-dump. Store encrypted backups separately from the database server and regularly test restoration.",
+      "metadata": {
+        "department": "Database",
+        "category": "administration"
+      }
+    },
+    {
+      "id": "db-performance",
+      "text": "Database administration: Investigate slow MariaDB queries using the slow query log and EXPLAIN. Review indexes and query execution plans before changing the database configuration.",
+      "metadata": {
+        "department": "Database",
+        "category": "administration"
+      }
+    }
+  ]
+}
