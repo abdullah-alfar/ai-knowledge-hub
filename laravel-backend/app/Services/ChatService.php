@@ -38,6 +38,27 @@ class ChatService
         }
     }
 
+    private function checkNestedOwnership(array $data, array $allowed, int $userId): void
+    {
+        // Collect once: inspection snapshots repeat the same chunk at several stages.
+        $ids = [];
+        $collect = function (array $node) use (&$collect, &$ids): void {
+            if (array_key_exists('document_id', $node)) {
+                if (! is_string($node['document_id'])) {
+                    throw new AiServiceException('AI service returned an invalid document identifier.');
+                }
+                $ids[$node['document_id']] = true;
+            }
+            foreach ($node as $value) {
+                if (is_array($value)) {
+                    $collect($value);
+                }
+            }
+        };
+        $collect($data);
+        $this->checkOwnership(array_map(fn ($id) => ['document_id' => $id], array_keys($ids)), $allowed, $userId);
+    }
+
     public function ask(Conversation $conversation, array $input): Message
     {
         $ids = $this->authorized($conversation, $input);
@@ -51,10 +72,12 @@ class ChatService
                 // Only forward the verified document allowlist; never accept previous messages.
                 $result = $this->client->ask([...$input, 'document_ids' => $ids]);
                 $this->checkOwnership($result['sources'], $ids, $conversation->user_id);
+                $this->checkNestedOwnership($result, $ids, $conversation->user_id);
             }
 
             return DB::transaction(function () use ($conversation, $result, $ids, $question) {
                 $this->checkOwnership($result['sources'], $ids, $conversation->user_id);
+                $this->checkNestedOwnership($result, $ids, $conversation->user_id);
                 $ok = in_array($result['status'], ['answered', 'insufficient_context']);
                 $message = $conversation->messages()->create([
                     'role' => 'assistant', 'status' => $ok ? $result['status'] : 'failed',
@@ -98,6 +121,8 @@ class ChatService
             foreach ($result['retrieval_stages'] ?? [] as $hits) {
                 $this->checkOwnership(array_map(fn ($hit) => $hit['payload'] ?? [], $hits), $ids, $conversation->user_id);
             }
+
+            $this->checkNestedOwnership($result, $ids, $conversation->user_id);
 
             return $result;
         } catch (AiServiceException $e) {

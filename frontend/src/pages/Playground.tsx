@@ -19,6 +19,7 @@ import { Heading, ErrorState } from "../components/shared";
 import DocumentSelector from "../components/DocumentSelector";
 import { Sources } from "../components/Sources";
 import RetrievalInspection from "../components/RetrievalInspection";
+import OptimizationInspection from "../components/OptimizationInspection";
 import ReactMarkdown from "react-markdown";
 const schema = z
   .object({
@@ -30,6 +31,13 @@ const schema = z
     bm25_b: z.number().min(0).max(1),
     rrf_k: z.number().int().min(1).max(10000),
     reranking_enabled: z.boolean(),
+    query_rewriting_enabled: z.boolean(),
+    multi_query_enabled: z.boolean(),
+    query_count: z.number().int().min(1).max(5),
+    context_compression_enabled: z.boolean(),
+    compression_min_similarity: z.number().min(-1).max(1),
+    compression_target_ratio: z.number().gt(0).max(1),
+    compression_min_sentences: z.number().int().min(1).max(32),
     min_similarity: z.number().min(-1).max(1),
     max_context_tokens: z.number().int().min(1).max(32768),
     temperature: z.number().min(0).max(2),
@@ -42,6 +50,13 @@ const schema = z
   });
 type Values = z.infer<typeof schema>;
 const labels: Record<keyof Values, string> = {
+  query_rewriting_enabled: "Enable Query Rewriting",
+  multi_query_enabled: "Enable Multi-Query Retrieval",
+  query_count: "Number of Queries",
+  context_compression_enabled: "Enable Context Compression",
+  compression_min_similarity: "Compression Minimum Similarity",
+  compression_target_ratio: "Compression Target Ratio",
+  compression_min_sentences: "Minimum Selected Sentences",
   question: "Question",
   retrieval_strategy: "Retrieval strategy",
   candidate_top_k: "Candidate Top K",
@@ -90,6 +105,13 @@ export default function Playground() {
           bm25_b: 0.75,
           rrf_k: 60,
           reranking_enabled: false,
+          query_rewriting_enabled: false,
+          multi_query_enabled: false,
+          query_count: 3,
+          context_compression_enabled: false,
+          compression_min_similarity: 0.35,
+          compression_target_ratio: 0.6,
+          compression_min_sentences: 2,
           min_similarity: settings.data.min_similarity ?? 0.7,
           max_context_tokens: settings.data.max_context_tokens ?? 2000,
           temperature: settings.data.temperature ?? 0.1,
@@ -106,6 +128,13 @@ export default function Playground() {
       bm25_b: 0.75,
       rrf_k: 60,
       reranking_enabled: false,
+      query_rewriting_enabled: false,
+      multi_query_enabled: false,
+      query_count: 3,
+      context_compression_enabled: false,
+      compression_min_similarity: 0.35,
+      compression_target_ratio: 0.6,
+      compression_min_sentences: 2,
       min_similarity: 0.7,
       max_context_tokens: 2000,
       temperature: 0.1,
@@ -200,6 +229,13 @@ export default function Playground() {
                       "question",
                       "retrieval_strategy",
                       "reranking_enabled",
+                      "query_rewriting_enabled",
+                      "multi_query_enabled",
+                      "query_count",
+                      "context_compression_enabled",
+                      "compression_min_similarity",
+                      "compression_target_ratio",
+                      "compression_min_sentences",
                     ].includes(k),
                 )
                 .map((k) => (
@@ -221,6 +257,47 @@ export default function Playground() {
                   </label>
                 ))}
             </div>
+            <fieldset>
+              <legend>Optimization Settings</legend>
+              <p className="muted text-sm">
+                Optional stages are disabled by default. Query count includes
+                the original question.
+              </p>
+              {(
+                [
+                  "query_rewriting_enabled",
+                  "multi_query_enabled",
+                  "context_compression_enabled",
+                ] as const
+              ).map((k) => (
+                <label key={k}>
+                  <input type="checkbox" {...form.register(k)} /> {labels[k]}
+                </label>
+              ))}
+              <div className="field-grid">
+                {(
+                  [
+                    "query_count",
+                    "compression_min_similarity",
+                    "compression_target_ratio",
+                    "compression_min_sentences",
+                  ] as const
+                ).map((k) => (
+                  <label key={k}>
+                    {labels[k]}
+                    <input
+                      type="number"
+                      step={
+                        k === "query_count" || k === "compression_min_sentences"
+                          ? 1
+                          : 0.01
+                      }
+                      {...form.register(k, { valueAsNumber: true })}
+                    />
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             {Object.entries(form.formState.errors).map(([k, v]) => (
               <p className="field-error" key={k}>
                 {labels[k as keyof Values]}: {v.message}
@@ -244,8 +321,8 @@ export default function Playground() {
               </Button>
             </div>
             <p className="muted text-xs">
-              Preview never calls the generation model. Generation saves a
-              question and answer in Conversations.
+              Preview may call query optimization, but never generates a final
+              answer. Generation saves a question and answer in Conversations.
             </p>
           </form>
         </Card>
@@ -254,12 +331,12 @@ export default function Playground() {
             <h3>Pipeline execution</h3>
             <div className="pipeline">
               {[
-                "Question",
+                "Original Question / Optional Query Optimization",
                 "Semantic / BM25",
                 "RRF (Hybrid)",
                 "Candidates / Optional Reranking",
                 "Final Chunks",
-                "Context Builder",
+                "Optional Compression / Context Builder",
                 "Prompt Builder",
                 "LLM",
                 "Answer Validation",
@@ -295,6 +372,7 @@ export default function Playground() {
             )}
           </Card>
           {error && <ErrorState error={error} />}
+          {preview && <OptimizationInspection snapshot={preview} />}
           {preview?.retrieval_stages && (
             <RetrievalInspection stages={preview.retrieval_stages} />
           )}
@@ -358,6 +436,15 @@ export default function Playground() {
                 <ReactMarkdown>{answer.content}</ReactMarkdown>
               </div>
               <Sources sources={answer.sources} />
+              {answer.metrics && (
+                <OptimizationInspection
+                  snapshot={{
+                    ...answer.metrics.inspection,
+                    query_optimization: answer.metrics.optimization,
+                    compression: answer.metrics.compression,
+                  }}
+                />
+              )}
               <h4>Actual provider / execution metrics</h4>
               <pre>{JSON.stringify(answer.metrics, null, 2)}</pre>
             </Card>

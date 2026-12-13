@@ -216,9 +216,9 @@ class QdrantChunkService(QdrantDocumentService):
                 warnings=document.warnings,
             )
 
-    def search(self, body):
+    def search(self, body, query_embedding=None):
         # The inherited implementation sends vectors to Qdrant, which ranks all hits.
-        result = super().search(body)
+        result = super().search(body, query_embedding=query_embedding)
         result["indexed_chunks"] = result.pop("indexed_documents")
         for hit in result["results"]:
             hit["document_id"] = hit["payload"]["document_id"]

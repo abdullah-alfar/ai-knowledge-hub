@@ -1,4 +1,4 @@
-"""One retrieval and one optional generation; no memory, agents or hidden chains."""
+"""Optional query optimization and extractive compression around existing RAG."""
 
 from contextlib import closing, contextmanager
 from time import perf_counter
@@ -10,10 +10,13 @@ from ai_service.chunk_store import QdrantChunkService
 from ai_service.citation_validator import validate_citations
 from ai_service.config import Settings
 from ai_service.context_builder import build_context
+from ai_service.context_compressor import compress_hits
 from ai_service.llm_provider import GenerationError, OllamaLLMProvider
+from ai_service.multi_query import retrieve_queries
 from ai_service.prompt_builder import PROMPT_VERSION, output_schema
 from ai_service.provider import OllamaEmbeddingProvider
 from ai_service.qdrant_runtime import make_qdrant_client
+from ai_service.query_optimization import optimize_queries
 from ai_service.rag_schemas import GeneratedAnswer, RagMetrics, RagPreview, RagRequest, RagResponse
 from ai_service.retrieval import RetrievalService
 from ai_service.search import SearchInputError
@@ -57,26 +60,53 @@ class RagService:
         start = perf_counter()
         request = RagRequest.model_validate(request)
         settings = self.settings
-        result = self.retrieval.retrieve(request)
-        selected = build_context(
+        optimization = optimize_queries(request, self.llm)
+        result = retrieve_queries(self.retrieval, request, optimization["effective_queries"])
+        original = build_context(
             request.question,
             result["results"],
+            settings,
+            request.max_context_tokens or settings.rag_max_context_tokens,
+            None,
+        )
+        hits, compression = compress_hits(
+            request.question,
+            result["results"],
+            self.chunks.provider,
+            request,
+            query_vector=result.get("original_query_vector"),
+        )
+        selected = build_context(
+            request.question,
+            hits,
             settings,
             request.max_context_tokens
             if request.max_context_tokens is not None
             else settings.rag_max_context_tokens,
             None,  # Cosine threshold was applied only to semantic retrieval.
         )
+        compression["original_context_characters"] = len(original["context"])
+        compression["selected_context_characters"] = len(selected["context"])
+        source_ids = {s.chunk_id: s.source_id for s in selected["sources"]}
+        for chunk in compression["chunks"]:
+            chunk["source_id"] = source_ids.get(chunk["chunk_id"])
         metrics = result["metrics"]
 
         return RagPreview(
             question=request.question,
             prompt_version=PROMPT_VERSION,
             generation_model=settings.generation_model,
+            query_optimization=optimization,
+            per_query_retrieval=result.get("per_query", []),
+            compression=compression,
+            original_context=original["context"],
             retrieved_chunks=result["results"],
             retrieval_stages=result["stages"],
             **selected,
             metrics=RagMetrics(
+                optimization=optimization,
+                compression=compression,
+                optimization_llm_calls=optimization["llm_calls"],
                 retrieved_chunks=len(result["results"]),
                 selected_chunks=len(selected["sources"]),
                 excluded_chunks=len(selected["excluded"]),
@@ -111,7 +141,21 @@ class RagService:
             )
         start = perf_counter()
         preview = self.preview(request)
+        preview.metrics.inspection = {
+            "per_query_retrieval": preview.per_query_retrieval,
+            "retrieval_stages": preview.retrieval_stages,
+            "original_context": preview.original_context,
+            "context": preview.context,
+            "messages": preview.messages,
+        }
         response = RagResponse(
+            context=preview.context,
+            messages=preview.messages,
+            retrieval_stages=preview.retrieval_stages,
+            query_optimization=preview.query_optimization,
+            per_query_retrieval=preview.per_query_retrieval,
+            compression=preview.compression,
+            original_context=preview.original_context,
             question=preview.question,
             answer="The retrieved documents do not provide enough information to answer.",
             status="insufficient_context",
@@ -124,6 +168,7 @@ class RagService:
             response.metrics.execution_ms = (perf_counter() - start) * 1000
             return response
         try:
+            response.metrics.answer_llm_calls = 1
             generated = self.llm.generate(preview.messages, output_schema())
         except GenerationError as exc:
             response.status = "generation_failed"

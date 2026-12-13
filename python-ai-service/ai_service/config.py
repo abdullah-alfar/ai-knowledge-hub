@@ -65,6 +65,19 @@ class Settings(BaseSettings):
     reranker_threads: int = Field(default=4, ge=1, le=16)
     reranker_cache_directory: str | None = None
     reranker_local_files_only: bool = False
+    query_rewriting_enabled: bool = False
+    multi_query_enabled: bool = False
+    query_count: int = Field(default=3, ge=1, le=5)
+    max_query_count: int = Field(default=5, ge=1, le=5)
+    optimization_max_output_tokens: int = Field(default=600, ge=64, le=2000)
+    optimization_concurrency: int = Field(default=1, ge=1, le=4)
+    optimization_batch_size: int = Field(default=16, ge=1, le=64)
+    optimization_max_candidates: int = Field(default=64, ge=1, le=64)
+    context_compression_enabled: bool = False
+    compression_min_similarity: float = Field(default=0.35, ge=-1, le=1)
+    compression_target_ratio: float = Field(default=0.6, gt=0, le=1)
+    compression_min_sentences: int = Field(default=2, ge=1, le=32)
+    compression_max_sentences: int = Field(default=256, ge=1, le=1024)
     rag_top_k: int = Field(default=5, ge=1, le=64)
     rag_min_similarity: float = Field(default=0.7, ge=-1, le=1)
     rag_max_context_tokens: int = Field(default=2000, ge=1, le=32768)
@@ -82,6 +95,8 @@ class Settings(BaseSettings):
     def validate_processing(self):
         from ai_service.processing import ChunkOptions
 
+        if self.query_count > self.max_query_count:
+            raise ValueError("query_count must not exceed max_query_count")
         key = self.ai_service_api_key
         if key is not None and not key.get_secret_value().strip():
             raise ValueError("AI_SERVICE_API_KEY must not be blank when configured")

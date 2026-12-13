@@ -89,7 +89,7 @@ class RetrievalService:
         self.settings = chunks.settings
         self.reranker = reranker
 
-    def retrieve(self, request):
+    def retrieve(self, request, query_embedding=None):
         start = perf_counter()
         strategy = request.retrieval_strategy
         final_k = request.final_top_k or request.top_k or self.settings.rag_top_k
@@ -108,20 +108,40 @@ class RetrievalService:
             )
         )
         raw_metrics = {}
+        if request.document_ids == []:
+            return {
+                "results": [],
+                "stages": {
+                    key: []
+                    for key in ("semantic", "bm25", "rrf", "candidates", "reranked", "final")
+                },
+                "metrics": {
+                    **timings,
+                    "total_retrieval_ms": (perf_counter() - start) * 1000,
+                    "retrieval_strategy": strategy,
+                    "candidate_count": 0,
+                    "final_selected_count": 0,
+                    "embedded_texts": 0,
+                    "embedding_calls": 0,
+                },
+            }
         if strategy in {"semantic", "hybrid"}:
-            response = self.chunks.search(
-                PersistentSearchInput(
-                    query=request.question,
-                    top_k=candidate_k,
-                    min_similarity=(
-                        request.min_similarity
-                        if request.min_similarity is not None
-                        else self.settings.rag_min_similarity
-                    ),
-                    filters=request.filters,
-                    document_id=request.document_id,
-                    document_ids=request.document_ids,
-                )
+            search_input = PersistentSearchInput(
+                query=request.question,
+                top_k=candidate_k,
+                min_similarity=(
+                    request.min_similarity
+                    if request.min_similarity is not None
+                    else self.settings.rag_min_similarity
+                ),
+                filters=request.filters,
+                document_id=request.document_id,
+                document_ids=request.document_ids,
+            )
+            response = (
+                self.chunks.search(search_input, query_embedding=query_embedding)
+                if query_embedding is not None
+                else self.chunks.search(search_input)
             )
             raw_metrics = response["metrics"]
             embedding = raw_metrics.get("embedding")
@@ -180,6 +200,8 @@ class RetrievalService:
             },
             "metrics": {
                 **raw_metrics,
+                "embedding_calls": int(bool(raw_metrics.get("embedded_texts", 0))),
+                "compatibility_probe_embedded_texts": raw_metrics.get("probe_embedded_texts", 0),
                 **timings,
                 "retrieval_strategy": strategy,
                 "candidate_count": len(candidates),

@@ -113,6 +113,7 @@ class AiServiceClient
             'metrics' => 'required|array',
         ]);
         $this->validateSources($result['sources']);
+        $this->validateOptimization($result);
         if (isset($result['retrieval_stages'])) {
             $this->validate($result, [
                 'retrieval_stages' => 'array:semantic,bm25,rrf,candidates,reranked,final',
@@ -152,6 +153,7 @@ class AiServiceClient
         $result = $this->call('POST', '/rag/preview', $input);
         $this->validate($result, ['question' => 'required|string', 'sources' => 'present|array|max:64', 'retrieved_chunks' => 'present|array|max:64', 'messages' => 'required|array', 'metrics' => 'required|array', 'token_budget' => 'required|array']);
         $this->validateSources($result['sources']);
+        $this->validateOptimization($result);
         if (isset($result['retrieval_stages'])) {
             $this->validate($result, [
                 'retrieval_stages' => 'array:semantic,bm25,rrf,candidates,reranked,final',
@@ -164,6 +166,30 @@ class AiServiceClient
         }
 
         return $result;
+    }
+
+    private function validateOptimization(array $result): void
+    {
+        // Optional fields keep older Python responses compatible.
+        $this->validate($result, [
+            'query_optimization' => 'sometimes|array',
+            'query_optimization.status' => 'required_with:query_optimization|in:disabled,skipped,completed,partial,failed',
+            'query_optimization.effective_queries' => 'required_with:query_optimization|array|min:1|max:5',
+            'query_optimization.effective_queries.*' => 'string|max:4000',
+            'per_query_retrieval' => 'sometimes|array|max:5',
+            'per_query_retrieval.*.query' => 'required|string|max:4000',
+            'per_query_retrieval.*.results' => 'present|array|max:64',
+            'per_query_retrieval.*.results.*.payload.document_id' => 'required|uuid',
+            'per_query_retrieval.*.stages' => 'sometimes|array:semantic,bm25,rrf,candidates,reranked,final',
+            'per_query_retrieval.*.stages.*' => 'array|max:128',
+            'per_query_retrieval.*.stages.*.*.payload.document_id' => 'required|uuid',
+            'compression' => 'sometimes|array',
+            'compression.chunks' => 'sometimes|array|max:64',
+            'compression.chunks.*.document_id' => 'required|uuid',
+            'compression.chunks.*.original_text' => 'required|string',
+            'compression.chunks.*.compressed_text' => 'required|string',
+            'original_context' => 'sometimes|string',
+        ]);
     }
 
     private function validateSources(array $sources): void

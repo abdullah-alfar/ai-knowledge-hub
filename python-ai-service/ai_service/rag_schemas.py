@@ -18,6 +18,13 @@ class RagRequest(BaseModel):
     bm25_b: float | None = Field(default=None, ge=0, le=1)
     rrf_k: int | None = Field(default=None, ge=1, le=10000)
     reranking_enabled: bool | None = None
+    query_rewriting_enabled: bool | None = None
+    multi_query_enabled: bool | None = None
+    query_count: int | None = Field(default=None, ge=1, le=5)
+    context_compression_enabled: bool | None = None
+    compression_min_similarity: float | None = Field(default=None, ge=-1, le=1)
+    compression_target_ratio: float | None = Field(default=None, gt=0, le=1)
+    compression_min_sentences: int | None = Field(default=None, ge=1, le=32)
 
     @model_validator(mode="after")
     def retrieval_limits(self):
@@ -95,6 +102,11 @@ class RagMetrics(BaseModel):
     excluded_chunks: int
     embedding_ms: float | None
     retrieval_ms: float
+    optimization: dict[str, JsonValue] = Field(default_factory=dict)
+    compression: dict[str, JsonValue] = Field(default_factory=dict)
+    optimization_llm_calls: int = 0
+    answer_llm_calls: int = 0
+    inspection: dict[str, JsonValue] = Field(default_factory=dict)
     generation_ms: float | None = None
     semantic_retrieval_ms: float | None = None
     bm25_ms: float | None = None
@@ -112,7 +124,17 @@ class RagMetrics(BaseModel):
     generation: dict[str, JsonValue] | None = None
 
 
-class RagPreview(BaseModel):
+class OptimizationDetails(BaseModel):
+    context: str = ""
+    messages: list[dict[str, str]] = Field(default_factory=list)
+    retrieval_stages: dict[str, list[dict[str, JsonValue]]] = Field(default_factory=dict)
+    query_optimization: dict[str, JsonValue] = Field(default_factory=dict)
+    per_query_retrieval: list[dict[str, JsonValue]] = Field(default_factory=list)
+    compression: dict[str, JsonValue] = Field(default_factory=dict)
+    original_context: str = ""
+
+
+class RagPreview(OptimizationDetails):
     question: str
     prompt_version: str
     generation_model: str
@@ -126,7 +148,7 @@ class RagPreview(BaseModel):
     metrics: RagMetrics
 
 
-class RagResponse(BaseModel):
+class RagResponse(OptimizationDetails):
     generation_model: str | None = None
     question: str
     answer: str | None

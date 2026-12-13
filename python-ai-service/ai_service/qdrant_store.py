@@ -280,7 +280,7 @@ class QdrantDocumentService:
             )
             return self._finish(start, metrics, deleted_document=document_id)
 
-    def search(self, body: PersistentSearchInput):
+    def search(self, body: PersistentSearchInput, query_embedding=None):
         body = PersistentSearchInput.model_validate(body)
         query_text = prefixed_text(self.query_prefix, body.query)
         with self._lock:
@@ -295,10 +295,12 @@ class QdrantDocumentService:
             count = self._call(metrics, self.client.count, exact=True).count
             hits = []
             if count and body.document_ids != []:
-                result = self.provider.embed(query_text)
+                result = query_embedding or self.provider.embed(query_text)
                 self._check_embedding(result)
-                metrics["embedded_texts"] = 1
-                metrics["embedding"] = result.metrics.model_dump()
+                metrics["embedded_texts"] = 0 if query_embedding is not None else 1
+                metrics["embedding"] = (
+                    None if query_embedding is not None else result.metrics.model_dump()
+                )
                 conditions = [
                     models.FieldCondition(
                         key=f"metadata.{key}", match=models.MatchValue(value=value)

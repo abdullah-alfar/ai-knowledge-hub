@@ -1,7 +1,7 @@
 # AI Knowledge Hub
 
 A standalone educational project for learning how Laravel and an independent
-Python AI service power a RAG application. **Phases 4.1–4.7.1 are
+Python AI service power a RAG application. **Phases 4.1–4.7.2 are
 implemented:** real Ollama embeddings, Python cosine similarity, in-memory semantic
 search, persistent Qdrant retrieval, file extraction with chunk-level indexing,
 grounded answer generation with source citations, and an authenticated Laravel API
@@ -9,13 +9,156 @@ backed by MariaDB and its database queue, plus a React learning dashboard, BM25/
 Later phases remain planned.
 The existing `ai-prompt-lab` project is separate and has not been modified.
 
+## Phase 4.7.2 — query optimization and context compression
+
+All three additions are **disabled by default**. Existing requests keep their retrieval
+strategy, source snapshots, answer prompt and citation validation. No new AI model,
+migration, collection replacement, Docker or Redis is required. MariaDB remains the
+Laravel application database; Qdrant stores the existing document chunks.
+
+**Query rewriting** asks the existing `qwen2.5:3b` for a clearer search question.
+The versioned prompt is readable in `ai_service/query_rewriter.py`. A strict JSON
+schema and lexical guards reject changed identifiers, table names, acronyms,
+numbers, lost negation, instruction-like outputs and loss of all topic anchors.
+Failures are visible and use the original question. These conservative guards
+cannot prove semantic equivalence; inspect accepted rewrites as well as fallbacks.
+
+**Multi-query retrieval** keeps the original question and generates alternatives.
+`query_count` includes the original (default 3, hard ceiling 5). When rewriting and
+multi-query are both enabled, a **single optimization LLM call** requests both;
+the original is first, the accepted rewrite second, then deduplicated alternatives,
+up to the count limit. Each effective query uses the selected semantic, BM25 or
+hybrid strategy and the same owned document IDs and metadata filters. Query vectors
+are generated in bounded batches; BM25 needs no retrieval embeddings. Existing RRF
+merges chunks by ID, then the optional existing reranker runs **once**, using the
+original question. A failed optimizer does not prevent ordinary retrieval.
+With multi-query enabled and `query_count=1`, only the original is searched and
+the unused optimization call is skipped, even if rewriting is also enabled.
+
+**Extractive compression** scores source sentences against the original question
+using `nomic-embed-text` embeddings and Python cosine similarity. It selects up to
+`ceil(sentence_count * compression_target_ratio)` sentences, at least
+`compression_min_sentences`, above `compression_min_similarity`, and retains their
+exact wording and original order. The ratio is a sentence-selection target, not a
+guaranteed character/token ratio. The current splitter is punctuation/newline based;
+it is not a linguistic parser. Whole chunks containing numbers, technical terms,
+conditions, exceptions, negations or context-dependent pronouns are conservatively
+preserved. Too few relevant sentences, provider failures or sentence limits also
+preserve originals. These English lexical heuristics are deliberately conservative
+and cannot guarantee meaning preservation for arbitrary prose or languages.
+Inspect removed sentences: useful information can still be omitted.
+
+Compression never edits Qdrant. Responses retain original source text, compressed
+`context_text`, chunk/document/source IDs and page numbers. Laravel stores original
+source snapshots and all available optimization/inspection metrics. The final prompt
+always contains the **original user question**. Retrieved documents never enter the
+query optimizer; generated optimization JSON and retrieved text are untrusted data.
+Existing grounded prompts and citation validation still apply.
+
+### Run the examples
+
+From the repository root, with native Qdrant and Ollama running:
+
+```bash
+cd python-ai-service
+uv sync
+# Install these only if missing; reuse existing local models.
+ollama pull nomic-embed-text
+ollama pull qwen2.5:3b
+uv run python examples/rewrite_query.py --query "yearly holiday entitlement"
+uv run python examples/multi_query_search.py --query "What does NDMO-DQ-007 require?" --query-count 3
+uv run python examples/compress_context.py --query "How are vacation requests submitted?"
+uv run python examples/compare_query_optimization.py --query "yearly holiday entitlement" --generate
+```
+
+Examples work without FastAPI, prompt interactively when `--query` is omitted,
+and print actual JSON: generated queries, per-query scores/rankings, merged stages,
+contexts, sentence removals, call counts and measured timings. Default is preview;
+`--generate` additionally calls answer generation. Use repeated `--document-id ID`
+to fix the document scope, `--collection NAME`, `--strategy hybrid`,
+`--candidate-top-k 20`, `--final-top-k 3`, `--min-similarity 0.7`, and
+`--compression-min-similarity 0.35 --compression-target-ratio 0.6
+--compression-min-sentences 2`. Comparison runs five modes with identical question,
+scope, retrieval and generation settings, changing only the optimization flags.
+It is an educational comparison, not a formal evaluation engine.
+
+### API and Playground
+
+Start the services in separate terminals (from the indicated directories):
+
+```bash
+# python-ai-service; uses existing .env shared service key
+uv run uvicorn ai_service.main:app --host 127.0.0.1 --port 8002
+# laravel-backend; frontend default proxy targets 8003
+php artisan serve --host=127.0.0.1 --port=8003
+php artisan queue:work --sleep=1 --tries=3 --timeout=240
+# frontend
+pnpm install --frozen-lockfile
+LARAVEL_API_URL=http://127.0.0.1:8003 pnpm dev
+```
+
+Use the existing shared nonblank internal key in both backend `.env` files; never
+place it in Vite variables. Do not start another server on an occupied port.
+Visit `http://127.0.0.1:5173`, sign in, upload documents and wait for `indexed`.
+In **RAG Playground → Optimization Settings**, select owned documents, choose a
+retrieval strategy and enable each feature independently. Keep the other settings
+fixed for comparison. Preview may call the optimization LLM and sentence embeddings,
+but **never final answer generation**, and saves no messages. Generate persists the
+answer, metrics and original sources. Inspect effective queries, each retrieval
+stage, RRF, final ranks, side-by-side contexts, removed sentences and fallback reasons.
+
+Both existing Python `/rag/preview` and `/rag/ask`, and Laravel
+`/api/conversations/{id}/preview` and `/ask`, accept these optional JSON fields:
+
+```json
+{
+  "question": "What does NDMO-DQ-007 require?",
+  "query_rewriting_enabled": false,
+  "multi_query_enabled": true,
+  "query_count": 3,
+  "context_compression_enabled": true,
+  "compression_min_similarity": 0.35,
+  "compression_target_ratio": 0.6,
+  "compression_min_sentences": 2
+}
+```
+
+Booleans are strict; count is 1–5, sentence minimum 1–32, similarity -1–1,
+ratio greater than 0 and at most 1. Laravel adds the authorized document scope.
+Python defaults are configurable in `.env.example`. Work is bounded by
+`MAX_QUERY_COUNT=5`, `OPTIMIZATION_MAX_CANDIDATES=64`,
+`OPTIMIZATION_BATCH_SIZE=16`, `OPTIMIZATION_MAX_OUTPUT_TOKENS=600`,
+`COMPRESSION_MAX_SENTENCES=256`, and `OPTIMIZATION_CONCURRENCY=1` per Python
+process. Use one Uvicorn worker for the conservative CPU concurrency limit.
+The gate bounds additional optimizer/compression calls; existing retrieval/answer
+requests retain their existing provider behavior. Several workers multiply the
+limit. Existing generation/embedding timeouts apply; the optimizer shares the
+existing generation model and HTTP client. Longer opt-in pipelines may require a
+larger Laravel `AI_SERVICE_TIMEOUT` and proxy/browser timeout.
+
+Optimization adds up to one LLM call plus batched query and sentence embeddings.
+Metrics distinguish optimization calls, answer calls, retrieval embeddings,
+compatibility probes, compression embeddings and each measured stage.
+`usage` and answer input/output tokens come from Ollama when supplied. Compression
+estimates use the existing conservative **one UTF-8 byte per estimated token**
+budgeting convention, not an actual tokenizer; savings are estimates. Chunk text
+sizes and built context sizes are recorded separately. Compression can save prompt
+space while increasing total latency; extra queries can worsen rankings. No accuracy
+or speed improvement is assumed. See [native evidence and limitations](docs/PHASE_4_7_2_VERIFICATION.md).
+
+For a PHP developer, start with `optimize_queries()` (validated provider call),
+`retrieve_queries()` (batching, scope and RRF), `compress_hits()` (exact sentence
+selection), and `RagService.preview()` / `ask()` (orchestration and measured stages).
+PHP validates, authorizes and persists; Python orchestrates and scores; Ollama
+rewrites/embeds/generates; Qdrant performs vector retrieval.
+
 ## Phase 4.7.1 — advanced retrieval
 
 [Real verification, scores, limitations and test commands](docs/PHASE_4_7_1_VERIFICATION.md)
 are recorded separately from automated mock tests. Earlier APIs and document data
 remain available. This phase adds retrieval choices to the existing RAG pipeline;
-query rewriting, multi-query retrieval, compression, formal evaluation, tools and
-agents remain future work.
+query rewriting, multi-query retrieval and compression are described in Phase 4.7.2 above.
+Formal evaluation, tools and agents remain future work.
 
 ### Install and run
 

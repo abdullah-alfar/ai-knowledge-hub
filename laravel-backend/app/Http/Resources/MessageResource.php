@@ -11,6 +11,9 @@ class MessageResource extends JsonResource
     {
         return ['id' => $this->id, 'role' => $this->role->value, 'content' => $this->content, 'status' => $this->status,
             'model' => $this->model, 'prompt_version' => $this->prompt_version, 'metrics' => $this->metrics,
+            'query_optimization' => $this->metrics['optimization'] ?? null,
+            'compression' => $this->metrics['compression'] ?? null,
+            'inspection' => $this->metrics['inspection'] ?? null,
             'sources' => $this->whenLoaded('sources'), 'created_at' => $this->created_at];
     }
 }

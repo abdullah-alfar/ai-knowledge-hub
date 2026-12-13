@@ -19,15 +19,15 @@ and database queue jobs, server-derived retrieval allowlists, and saved chat/sou
 | 4.5 — RAG Pipeline | Budgeted chunk context, versioned grounded prompts, separate Ollama generation, citation validation, previews and standalone examples | Implemented and verified with native Qdrant and CPU Ollama |
 | 4.6 — Laravel and Python Integration | Sanctum API, MariaDB models, private originals, database jobs, internal service authentication, owned-document retrieval and durable chat/source snapshots | Implemented and verified with native MariaDB, Qdrant and CPU Ollama |
 | 4.6.1 — AI Knowledge Hub Dashboard | React/Shadcn dashboard, Laravel-only API access, owned statistics, document lifecycle, cited chat, educational prompt inspection and real analytics | Implemented and verified with native services |
-| 4.7 — Advanced RAG and Evaluation | Further retrieval and evaluation work | Partially implemented: 4.7.1 only |
+| 4.7 — Advanced RAG and Evaluation | Further retrieval and evaluation work | Partially implemented: 4.7.1–4.7.2 |
 | 4.7.1 — Advanced Retrieval | BM25, hybrid RRF, optional CPU cross-encoder, owned Laravel forwarding and Playground inspection | Implemented and verified |
+| 4.7.2 — Query Optimization and Context Compression | Optional validated rewriting, bounded multi-query RRF, extractive compression, owned Laravel integration and Playground inspection | Implemented; see native verification evidence |
 | 4.8 — Function Calling | Validate and execute model-selected tools | Planned |
 | 4.9 — AI Agents | Introduce bounded multi-step reasoning and tool use | Planned |
 | 4.10 — Security and Multi-tenancy | Enforce tenant isolation and application security | Planned |
 
 The implemented phases deliberately exclude OCR, semantic AI chunking,
-conversation history in LLM prompts, query rewriting, multi-query retrieval, context compression,
-formal evaluation, tools, agents, Redis, advanced
+conversation history in LLM prompts, formal evaluation, tools, agents, Redis, advanced
 tenancy/RBAC, and full-stack orchestration. The existing ai-prompt-lab project
 remains separate and untouched.
 
@@ -73,5 +73,12 @@ Phase 4.7.1 adds BM25 over cached authorized payloads, hybrid reciprocal rank
 fusion, lazy optional CPU cross-encoder reranking, nullable actual timing metrics,
 validated Laravel forwarding and source persistence, and Playground stage tables.
 It preserves existing collections and uses an isolated verification collection.
-Query rewriting, multi-query retrieval, compression and formal evaluation remain
-unimplemented. See [real scores, tests and limitations](docs/PHASE_4_7_1_VERIFICATION.md).
+Phase 4.7.2 subsequently adds rewriting, multi-query retrieval and compression.
+Formal evaluation remains planned. See [real scores, tests and limitations](docs/PHASE_4_7_1_VERIFICATION.md).
+
+Phase 4.7.2 adds independently disabled-by-default rewriting, multi-query retrieval
+and extractive sentence compression, using only existing Ollama models and native
+services. The original question and source snapshots are preserved; failures are
+visible. The five-mode comparison is a manual experiment, not an evaluation engine.
+See [tests, native measurements and limitations](docs/PHASE_4_7_2_VERIFICATION.md).
+No subsequent phase has been implemented.

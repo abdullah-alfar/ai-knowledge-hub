@@ -22,6 +22,9 @@ export type Page<T> = {
 };
 export type Conversation = { id: number; title: string; updated_at: string };
 export type Metrics = {
+  optimization?: OptimizationSnapshot["query_optimization"];
+  compression?: OptimizationSnapshot["compression"];
+  inspection?: OptimizationSnapshot;
   embedding_ms?: number | null;
   retrieval_ms?: number;
   generation_ms?: number | null;
@@ -90,7 +93,7 @@ export type Settings = {
   services: Record<string, boolean>;
   message?: string;
 };
-export type Preview = {
+export type Preview = OptimizationSnapshot & {
   status?: string;
   retrieved_chunks?: unknown[];
   retrieval_stages?: Record<string, RetrievalHit[]>;
@@ -116,4 +119,37 @@ export type RetrievalHit = {
   reranker_score?: number;
   reranker_rank?: number;
   payload: { filename: string; page_number?: number | null; text: string };
+};
+
+export type OptimizationSnapshot = {
+  query_optimization?: {
+    status: string;
+    original_question?: string;
+    rewritten_query?: string | null;
+    effective_queries?: string[];
+    fallback_reasons?: string[];
+    [key: string]: unknown;
+  };
+  per_query_retrieval?: {
+    query: string;
+    results: RetrievalHit[];
+    stages: Record<string, RetrievalHit[]>;
+    metrics: Record<string, unknown>;
+  }[];
+  compression?: {
+    status: string;
+    chunks?: {
+      document_id: string;
+      chunk_id: string;
+      page_number?: number | null;
+      original_text: string;
+      compressed_text: string;
+      removed_sentences?: string[];
+      status: string;
+      fallback_reason?: string | null;
+    }[];
+    [key: string]: unknown;
+  };
+  original_context?: string;
+  context?: string;
 };

@@ -70,7 +70,12 @@ def build_context(question, hits, settings, max_context_tokens, min_similarity):
             reason = "below_similarity_threshold"
         elif fingerprint in seen or any(s.chunk_id == chunk_id for s in sources):
             reason = "duplicate_chunk"
-        text = uncovered_text(payload, ranges)
+        compressed = hit.get("context_text")
+        text = (
+            compressed
+            if compressed is not None and compressed != payload["text"]
+            else uncovered_text(payload, ranges)
+        )
         if reason is None and not text.strip():
             reason = "already_covered_overlap"
         if reason is not None:
@@ -97,7 +102,12 @@ def build_context(question, hits, settings, max_context_tokens, min_similarity):
         seen.add(fingerprint)
         current = candidate
         start, end = payload.get("start_char"), payload.get("end_char")
-        if isinstance(start, int) and isinstance(end, int) and end - start == len(payload["text"]):
+        if (
+            (compressed is None or compressed == payload["text"])
+            and isinstance(start, int)
+            and isinstance(end, int)
+            and end - start == len(payload["text"])
+        ):
             key = (payload["document_id"], payload.get("page_number"))
             ranges.setdefault(key, []).append((start, end))
     context = render_context(sources)
