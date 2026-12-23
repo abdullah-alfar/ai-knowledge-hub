@@ -1,0 +1,30 @@
+{
+  "taken_at": "2026-12-23T09:22:03.592582+00:00",
+  "excluded_prefix": "phase_4_9_",
+  "collections": {
+    "ai_knowledge_hub": {
+      "points": 6,
+      "sha256": "8dbf1a02b40286b7425ae8f7d621d6412baa6aeaea2a87a47c1439bdd3fd6d9b"
+    },
+    "ai_knowledge_hub_chunks": {
+      "points": 18,
+      "sha256": "429076ca753ad06853c0621e3fec441c4e0788090e041b6b330b802b5c593647"
+    },
+    "phase_4_7_1_verification": {
+      "points": 5,
+      "sha256": "8bff9fee9c03c6fbc33b58f58739af0b4f7cc05456aa21d8cf366f08ad32e763"
+    },
+    "phase_4_7_3_evaluation": {
+      "points": 81,
+      "sha256": "ff77e1c22c1c831c616d1254faff890ecc2e2fc54dc0519fca2966e57b77211f"
+    },
+    "phase_4_8_verification": {
+      "points": 5,
+      "sha256": "2a682022c43b342d9dceac42443027f11c063dc526df3c88da9814c6d629fed0"
+    },
+    "star_charts": {
+      "points": 5,
+      "sha256": "2adb42b635736330ee13993e6571e2d58495a33e4d3616b44d8a249a25f4e886"
+    }
+  }
+}

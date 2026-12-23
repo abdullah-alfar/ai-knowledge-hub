@@ -2031,14 +2031,14 @@ pre {
 }
 .agent-step-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 0.6rem;
   margin-top: 0.4rem;
 }
 .agent-step-body pre {
   margin: 0.2rem 0 0;
   padding: 0.4rem 0.5rem;
-  background: var(--muted, #f1f5f9);
+  background: color-mix(in srgb, currentColor 6%, transparent);
   border-radius: 0.35rem;
   font-size: 0.75rem;
   white-space: pre-wrap;

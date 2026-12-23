@@ -93,6 +93,31 @@ export default function Agent() {
           )}
         </aside>
         <div className="chat-main">
+          <div className="message-list">
+            {!id ? (
+              <div className="chat-empty">
+                <span className="chat-symbol">
+                  <Bot size={32} />
+                </span>
+                <h2>Ask a question that may need several steps</h2>
+              </div>
+            ) : run.isPending ? (
+              <Loading />
+            ) : run.error ? (
+              <ErrorState error={run.error} />
+            ) : current ? (
+              <section className="agent-run" aria-label="Agent run">
+                <div className="message-meta">
+                  <strong>{current.question}</strong>
+                  <Badge className={`status-${current.status}`}>
+                    {OUTCOMES[current.status] ?? current.status}
+                  </Badge>
+                </div>
+                <AgentTimeline run={current} />
+                <AgentAnswer run={current} />
+              </section>
+            ) : null}
+          </div>
           <form className="chat-composer" onSubmit={(e) => void start(e)}>
             {error && <ErrorState error={error} />}
             <div className="composer-input">
@@ -117,29 +142,6 @@ export default function Agent() {
               question and document text are treated as data, not instructions.
             </small>
           </form>
-          {!id ? (
-            <div className="chat-empty">
-              <span className="chat-symbol">
-                <Bot size={32} />
-              </span>
-              <h2>Ask a question that may need several steps</h2>
-            </div>
-          ) : run.isPending ? (
-            <Loading />
-          ) : run.error ? (
-            <ErrorState error={run.error} />
-          ) : current ? (
-            <section className="agent-run" aria-label="Agent run">
-              <div className="message-meta">
-                <strong>{current.question}</strong>
-                <Badge className={`status-${current.status}`}>
-                  {OUTCOMES[current.status] ?? current.status}
-                </Badge>
-              </div>
-              <AgentTimeline run={current} />
-              <AgentAnswer run={current} />
-            </section>
-          ) : null}
         </div>
       </Card>
     </>

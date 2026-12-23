@@ -24,11 +24,11 @@ and database queue jobs, server-derived retrieval allowlists, and saved chat/sou
 | 4.7.2 — Query Optimization and Context Compression | Optional validated rewriting, bounded multi-query RRF, extractive compression, owned Laravel integration and Playground inspection | Implemented; see native verification evidence |
 | 4.7.3 — RAG Evaluation and Benchmarking | Versioned fictional corpus and 30 labeled (unreviewed) cases, deterministic retrieval/context/answer/citation metrics, per-case failure stage, CLI runner/compare/LLM-judge, read-only API and dashboard Evaluation page | Implemented; see native verification evidence |
 | 4.8 — Function Calling | Native Ollama tool selection validated in Python and Laravel; read-only count/list (Eloquent, Sanctum user only) and search (unchanged RAG); verified answers with template fallback; tool details on messages and in chat; 24-case selection evaluation | Implemented; see native verification evidence |
-| 4.9 — AI Agents | Introduce bounded multi-step reasoning and tool use | Planned |
+| 4.9 — AI Agents | Separate Agent page: Laravel-owned queued loop (≤ 5 steps, ≤ 120 s, one active run per user), stateless Python step with native tool calling, four read-only tools with run-scoped D1/D2 references, grounding checks with deterministic summaries, polled step timeline, 15-case evaluation command | Implemented; see native verification evidence |
 | 4.10 — Security and Multi-tenancy | Enforce tenant isolation and application security | Planned |
 
 The implemented phases deliberately exclude OCR, semantic AI chunking,
-conversation history in LLM prompts, tools, agents, Redis, advanced
+conversation history in LLM prompts, write actions, multi-agent systems, Redis, advanced
 tenancy/RBAC, and full-stack orchestration. The existing ai-prompt-lab project
 remains separate and untouched.
 
@@ -61,7 +61,7 @@ A real PDF upload, MariaDB worker, four Qdrant chunks, cited Ollama answer,
 two-user isolation, and deletion with preserved source history were verified.
 Original Qdrant collection hashes remain unchanged. See
 [Phase 4.6 evidence](docs/PHASE_4_6_VERIFICATION.md) and the
-[Laravel API guide](docs/LARAVEL_API_GUIDE.md). Phases 4.9–4.10 remain planned.
+[Laravel API guide](docs/LARAVEL_API_GUIDE.md). Phase 4.10 remains planned.
 
 Phase 4.6.1 adds the pnpm-managed React dashboard, validated per-request generation
 controls, document selection, authenticated statistics and safe read-only service
@@ -100,4 +100,13 @@ count or filenames, otherwise a template is used. Rejected selections fall back 
 document search. On 24 unreviewed cases, exact tool accuracy was 54 % (87.5 % after
 fallback), adding about 1.5 s per question on CPU.
 See [commands, results and limitations](docs/PHASE_4_8_VERIFICATION.md).
-No subsequent phase has been implemented.
+
+Phase 4.9 adds a separate Agent page. Laravel runs a bounded loop in a one-attempt queued job:
+at most 5 steps and 120 seconds, checked before every step, and one active run per user.
+Each step asks the stateless Python `/agent/step` for one decision from `qwen2.5:3b`.
+Laravel re-validates the call and runs one of four read-only tools for the run's owner. The model
+sees run-scoped `D1`/`D2` references, never UUIDs. Invalid, unknown and repeated calls are never
+executed. Final answers must be grounded in tool results; otherwise a deterministic summary is shown,
+marked incomplete. On 15 unreviewed cases, task success was 47 % (5/10 one-step, 2/5 two-step).
+See [traces, results and limitations](docs/PHASE_4_9_VERIFICATION.md).
+Phase 4.10 has not been implemented.

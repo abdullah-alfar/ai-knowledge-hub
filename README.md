@@ -1,13 +1,67 @@
 # AI Knowledge Hub
 
 A standalone educational project for learning how Laravel and an independent
-Python AI service power a RAG application. **Phases 4.1–4.8 are
+Python AI service power a RAG application. **Phases 4.1–4.9 are
 implemented:** real Ollama embeddings, Python cosine similarity, in-memory semantic
 search, persistent Qdrant retrieval, file extraction with chunk-level indexing,
 grounded answer generation with source citations, and an authenticated Laravel API
-backed by MariaDB and its database queue, plus a React learning dashboard, BM25/hybrid retrieval, optional CPU reranking, query optimization/compression, an offline evaluation benchmark and read-only function calling in chat. Qdrant runs directly without Docker.
+backed by MariaDB and its database queue, plus a React learning dashboard, BM25/hybrid retrieval, optional CPU reranking, query optimization/compression, an offline evaluation benchmark, read-only function calling in chat and a bounded read-only agent. Qdrant runs directly without Docker.
 Later phases remain planned.
 The existing `ai-prompt-lab` project is separate and has not been modified.
+
+## Phase 4.9 — AI agent
+
+A separate **AI Agent** page (`/agent`) answers a question by calling one read-only tool at a
+time. After each result, the model decides whether to call another tool or finish. AI Chat is
+unchanged.
+
+| Tool | Arguments | Returns |
+| --- | --- | --- |
+| `count_documents` | `status` (optional) | the count |
+| `list_documents` | `status` (optional), `limit` 1–10 (default 5), newest first | ref, filename, status, upload date |
+| `get_document_details` | `document_ref` | filename, status, upload date, chunk count, sanitized failure reason |
+| `search_documents` | `query`, `document_ref` (optional) | the existing authorized RAG answer and sources |
+
+The model never sees document UUIDs. It gets short references (`D1`, `D2`, …) that Laravel maps,
+and a reference is valid only after a tool result in the same run returned it. The agent contract
+is `contracts/agent_tools.json`, separate from the Phase 4.8 chat contract, and tests on both
+sides assert it.
+
+How it runs:
+- **Laravel owns the loop** in a queued job (`RunAgentJob`, one attempt). Python's
+  `POST /agent/step` is stateless: it returns one validated decision and never calls Laravel.
+- **Before every step,** Laravel checks the limits: at most **5 steps and 120 seconds**.
+- **Laravel re-validates every call.** It never executes an unknown tool, invalid arguments, an
+  unknown reference or a repeated call. A repeated call ends the run.
+- **Results are executed for the run's owner only,** and shortened to 3,000 characters before the
+  model sees them.
+- **A final answer needs a successful tool result,** and its numbers and filenames must appear in
+  the question or the results. Otherwise, or when a limit is hit, the page shows a deterministic
+  summary marked as not complete.
+- **One active run per user.**
+- **What the page shows:** previous runs and a polled step timeline (tool, arguments, result,
+  duration). It does not show claimed model reasoning.
+
+```bash
+# laravel-backend
+php artisan migrate        # adds agent_runs and agent_steps (new tables only)
+# restart the Python service (serves /agent/step) and the queue worker (loads the new job)
+# evaluation: 15 unreviewed cases, real model, isolated database and phase_4_9_* collection only
+DB_DATABASE=ai_knowledge_hub_phase49 AI_SERVICE_URL=http://127.0.0.1:8012 php artisan agent:evaluate
+```
+
+Measured on CPU with `qwen2.5:3b`:
+- Task success was **47 %** (7/15): 5/10 for one-step tasks and 2/5 for dependent two-step tasks.
+- Runs averaged 2.73 steps, with a median of 11.7 s per run.
+- The main failures: answering before using a tool, inventing `D1`, listing instead of searching,
+  and announcing a next step inside a final answer.
+
+See [traces, results and limitations](docs/PHASE_4_9_VERIFICATION.md).
+
+### Files to study
+- `laravel-backend/app/Services/Agent/AgentRunner.php`: the loop, limits, rejections, outcomes.
+- `laravel-backend/app/Services/Agent/AgentTools.php`: allowlist, references, owner-scoped execution, truncation.
+- `python-ai-service/ai_service/agent.py`: tool schemas, message building, validation of one model decision.
 
 ## Phase 4.8 — Function calling
 
