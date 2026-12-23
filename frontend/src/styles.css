@@ -1975,3 +1975,105 @@ pre {
 .tool-call .details {
   margin-top: 0.4rem;
 }
+
+/* Phase 4.9 Agent page */
+.agent-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 560px;
+}
+.agent-run {
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.agent-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.agent-step {
+  border: 1px solid var(--border, #e2e8f0);
+  border-left-width: 3px;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85rem;
+}
+.agent-step-succeeded,
+.agent-step-accepted {
+  border-left-color: #16a34a;
+}
+.agent-step-rejected,
+.agent-step-repeated,
+.agent-step-error,
+.agent-step-ungrounded {
+  border-left-color: #d97706;
+}
+.agent-step-pending {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted-foreground, #64748b);
+}
+.agent-step-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.agent-step-head small {
+  margin-left: auto;
+  color: var(--muted-foreground, #64748b);
+}
+.agent-step-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+.agent-step-body pre {
+  margin: 0.2rem 0 0;
+  padding: 0.4rem 0.5rem;
+  background: var(--muted, #f1f5f9);
+  border-radius: 0.35rem;
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 240px;
+  overflow: auto;
+}
+.agent-step-error {
+  margin: 0.4rem 0 0;
+  color: #b45309;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.agent-answer {
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 0.5rem;
+  padding: 0.8rem 1rem;
+}
+.agent-answer-partial {
+  border-color: #d97706;
+  background: rgba(217, 119, 6, 0.06);
+}
+.agent-stopped {
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+  color: #b45309;
+}
+.agent-answer-text {
+  white-space: pre-wrap;
+  margin: 0 0 0.4rem;
+}
+@media (max-width: 900px) {
+  .agent-layout,
+  .agent-step-body {
+    grid-template-columns: 1fr;
+  }
+}

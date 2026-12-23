@@ -7,6 +7,7 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from qdrant_client import QdrantClient
 
+from ai_service.agent_api import router as agent_router
 from ai_service.chunk_store import QdrantChunkService
 from ai_service.config import Settings
 from ai_service.evaluation_api import evaluation_router
@@ -80,6 +81,7 @@ def create_app(
     app.include_router(rag_router)
     app.include_router(evaluation_router(settings))
     app.include_router(tools_router)
+    app.include_router(agent_router)
 
     @app.exception_handler(ProcessingError)
     async def processing_error_handler(request: Request, exc: ProcessingError):
@@ -131,6 +133,8 @@ def create_app(
         return {
             "embedding_model": settings.embedding_model,
             "generation_model": settings.generation_model,
+            # Name only, so isolated tooling (agent:evaluate) can refuse a shared collection.
+            "chunk_collection": settings.qdrant_chunk_collection,
             "dimensions": dimensions,
             "min_similarity": settings.rag_min_similarity,
             "top_k": settings.rag_top_k,

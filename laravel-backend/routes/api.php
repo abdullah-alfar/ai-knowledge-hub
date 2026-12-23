@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AgentController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ConversationController;
 use App\Http\Controllers\Api\DashboardController;
@@ -28,4 +29,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/conversations/{conversation}/ask', [ConversationController::class, 'ask']);
     Route::post('/conversations/{conversation}/preview', [ConversationController::class, 'preview']);
     Route::delete('/conversations/{conversation}', [ConversationController::class, 'destroy']);
+    Route::get('/agent/runs', [AgentController::class, 'index']);
+    Route::post('/agent/runs', [AgentController::class, 'store'])->middleware('throttle:10,1');
+    Route::get('/agent/runs/{agentRun}', [AgentController::class, 'show']);
 });

@@ -1,0 +1,35 @@
+{
+  "version": "agent-tools@1.0.0",
+  "description": "Read-only Agent page tools (Phase 4.9), separate from the Phase 4.8 chat contract in tools.json. Python validates each proposed call; Laravel re-validates, maps document references and executes for the run's owner only. Both test suites assert their definitions equal this file.",
+  "statuses": ["pending", "processing", "indexed", "failed", "deleting", "delete_failed"],
+  "document_ref_pattern": "^D[1-9][0-9]{0,2}$",
+  "limits": {
+    "max_steps": 5,
+    "max_seconds": 120,
+    "max_observation_chars": 3000
+  },
+  "tools": {
+    "count_documents": {
+      "arguments": {
+        "status": {"type": "string", "enum_ref": "statuses", "required": false}
+      }
+    },
+    "list_documents": {
+      "arguments": {
+        "status": {"type": "string", "enum_ref": "statuses", "required": false},
+        "limit": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5, "required": false}
+      }
+    },
+    "get_document_details": {
+      "arguments": {
+        "document_ref": {"type": "string", "pattern_ref": "document_ref_pattern", "required": true}
+      }
+    },
+    "search_documents": {
+      "arguments": {
+        "query": {"type": "string", "min_length": 1, "max_length": 500, "required": true},
+        "document_ref": {"type": "string", "pattern_ref": "document_ref_pattern", "required": false}
+      }
+    }
+  }
+}

@@ -80,9 +80,11 @@ class OllamaLLMProvider:
             },
         }
 
-    def chat_tools(self, messages, tools):
-        """Native Ollama tool calling. Returns raw, still-untrusted tool calls."""
+    def chat_tools(self, messages, tools, timeout=None):
+        """Native Ollama tool calling. Returns raw, still-untrusted tool calls and content."""
         settings = self.settings
+        if timeout is None:
+            timeout = settings.generation_timeout_seconds
         body = {
             "model": settings.generation_model,
             "messages": messages,
@@ -102,7 +104,7 @@ class OllamaLLMProvider:
             response = self.client.post(
                 f"{str(settings.ollama_base_url).rstrip('/')}/api/chat",
                 json=body,
-                timeout=settings.generation_timeout_seconds,
+                timeout=timeout,
             )
             response.raise_for_status()
             result = OllamaToolResponse.model_validate(response.json())
@@ -122,6 +124,7 @@ class OllamaLLMProvider:
             raise GenerationError(error, status, elapsed)
         return {
             "tool_calls": [call.function.model_dump() for call in result.message.tool_calls or []],
+            "content": result.message.content,
             "model": result.model,
             "metrics": {
                 "execution_ms": elapsed,

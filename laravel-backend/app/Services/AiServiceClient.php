@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Exceptions\AiServiceException;
 use App\Models\Document;
+use App\Services\Agent\AgentTools;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
@@ -15,7 +16,7 @@ class AiServiceClient
     /** Same strict pattern as the Python service: blocks path traversal before proxying. */
     public const RUN_ID = '/^[0-9]{8}T[0-9]{6}Z-[0-9a-f]{6}$/';
 
-    private function http(bool $index = false): PendingRequest
+    private function http(bool $index = false, ?float $timeout = null): PendingRequest
     {
         $key = config('ai.api_key');
         if (! is_string($key) || trim($key) === '') {
@@ -23,17 +24,17 @@ class AiServiceClient
         }
 
         return Http::baseUrl(rtrim(config('ai.url'), '/'))->acceptJson()->withToken($key)
-            ->connectTimeout(5)->timeout(config($index ? 'ai.index_timeout' : 'ai.timeout'));
+            ->connectTimeout(min(5, $timeout ?? 5))->timeout($timeout ?? config($index ? 'ai.index_timeout' : 'ai.timeout'));
     }
 
-    private function call(string $method, string $path, array $data = [], bool $index = false, bool $missingOk = false, ?Document $document = null): array
+    private function call(string $method, string $path, array $data = [], bool $index = false, bool $missingOk = false, ?Document $document = null, ?float $timeout = null): array
     {
         if (($data['filters'] ?? null) === []) {
             unset($data['filters']);
         }
         $stream = null;
         try {
-            $http = $this->http($index);
+            $http = $this->http($index, $timeout);
             if ($document) {
                 $stream = Storage::disk('documents')->readStream($document->storage_path);
                 $response = $http->attach('file', $stream, $document->original_filename)->post($path, [
@@ -157,9 +158,27 @@ class AiServiceClient
         return $result;
     }
 
-    public function ask(array $input): array
+    /** One agent decision. The result is a proposal only; AgentRunner re-validates it. */
+    public function agentStep(string $question, array $steps, float $timeout): array
     {
-        $result = $this->call('POST', '/rag/ask', $input);
+        $result = $this->call('POST', '/agent/step', ['question' => $question, 'steps' => $steps,
+            'timeout_seconds' => round($timeout, 1)], timeout: $timeout + 2);
+        $this->validate($result, [
+            'type' => 'required|in:tool_call,final,invalid,failed', 'tool' => 'present|nullable|string|max:64',
+            'arguments' => 'present|nullable|array', 'answer' => 'present|nullable|string|max:4000',
+            'reason' => 'present|nullable|string|max:64', 'proposed_tool' => 'present|nullable|string|max:64',
+            'proposed_arguments' => 'present|nullable|array|max:8', 'invalid_fields' => 'present|array|max:5',
+            'invalid_fields.*' => 'string|max:100', 'contract_version' => 'required|string|in:'.AgentTools::VERSION,
+            'prompt_version' => 'required|string|max:100', 'model' => 'required|string|max:200',
+            'metrics' => 'present|array', 'metrics.execution_ms' => 'nullable|numeric|min:0',
+        ]);
+
+        return $result;
+    }
+
+    public function ask(array $input, ?float $timeout = null): array
+    {
+        $result = $this->call('POST', '/rag/ask', $input, timeout: $timeout);
         $this->validate($result, [
             'question' => 'required|string', 'status' => 'required|in:answered,insufficient_context,invalid_generated_output,generation_failed',
             'answer' => 'present|nullable|string', 'sources' => 'present|array|max:64',

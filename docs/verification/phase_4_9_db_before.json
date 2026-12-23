@@ -1,0 +1,11 @@
+{
+  "users": {"rows": 25, "sha256": "26c249f7dff3170e1dac2217bda2882d070044c23d890f60daed903ad5524177"},
+  "documents": {"rows": 11, "sha256": "8f70fa5e66447cda4e8530412987e7f6ddfe3ce529fe40c66a4f99f38519fa9d"},
+  "conversations": {"rows": 38, "sha256": "ffd7c3e3a2708cec2fd246abc55fd940776679dd2ebe4220c4494f8182e331de"},
+  "messages": {"rows": 102, "sha256": "04b894d3e816930e662267bdceaeaa647aba83a57719ce624e146c609cb0133c"},
+  "message_sources": {"rows": 34, "sha256": "45dd5a6bdece29fc8b45a53c415c244ceff5fb7825d7f908e6a93ead673baed2"},
+  "personal_access_tokens": {"rows": 34, "sha256": "04feb7331715454647d77c9f83fe1e9342ec567f721bd20eeca6244681ca50cf"},
+  "jobs": {"rows": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+  "failed_jobs": {"rows": 2, "sha256": "f80d87f3732454f3ff8b4db03a3d5658ce5c4fc970b3df7fd62bab75ea496b37"},
+  "tables": "cache cache_locks conversations documents failed_jobs job_batches jobs message_sources messages migrations password_reset_tokens personal_access_tokens sessions users "
+}

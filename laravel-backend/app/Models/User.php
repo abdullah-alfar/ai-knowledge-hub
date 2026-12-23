@@ -24,6 +24,11 @@ class User extends Authenticatable
         return $this->hasMany(Conversation::class);
     }
 
+    public function agentRuns(): HasMany
+    {
+        return $this->hasMany(AgentRun::class);
+    }
+
     /**
      * The attributes that are mass assignable.
      *

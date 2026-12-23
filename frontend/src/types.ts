@@ -179,3 +179,46 @@ export type OptimizationSnapshot = {
   original_context?: string;
   context?: string;
 };
+
+export type AgentStatus =
+  | "queued"
+  | "running"
+  | "completed"
+  | "max_steps"
+  | "timeout"
+  | "repeated_step"
+  | "ungrounded_answer"
+  | "failed";
+
+export type AgentStep = {
+  number: number;
+  type: "tool_call" | "final";
+  status:
+    "succeeded" | "error" | "rejected" | "repeated" | "ungrounded" | "accepted";
+  tool: string | null;
+  arguments: Record<string, unknown> | null;
+  result: Record<string, unknown> | null;
+  truncated: boolean;
+  error: string | null;
+  latency_ms: { model: number | null; execution: number | null } | null;
+  created_at: string;
+};
+
+export type AgentRun = {
+  id: number;
+  question: string;
+  status: AgentStatus;
+  active: boolean;
+  complete: boolean;
+  stopped_early: boolean;
+  answer: string | null;
+  answer_source: "model" | "summary" | null;
+  error: string | null;
+  step_count: number;
+  model: string | null;
+  latency_ms: number | null;
+  limits: { max_steps: number; max_seconds: number };
+  created_at: string;
+  finished_at: string | null;
+  steps?: AgentStep[];
+};

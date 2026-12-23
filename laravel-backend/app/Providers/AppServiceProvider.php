@@ -27,5 +27,11 @@ class AppServiceProvider extends ServiceProvider
             || ! config('ai.backoff') || min(config('ai.backoff')) < 0) {
             throw new \RuntimeException('AI timeouts must satisfy index HTTP < job < database retry_after, with positive limits and nonnegative backoff.');
         }
+        // An agent job must stop (its own deadline, then its timeout) before the queue could redeliver it.
+        $agentRetry = config('queue.connections.'.config('queue.default').'.retry_after', $retry);
+        if (config('agent.max_seconds') <= 0 || config('agent.job_timeout') <= config('agent.max_seconds') + 10
+            || ($agentRetry !== null && $agentRetry <= config('agent.job_timeout'))) {
+            throw new \RuntimeException('Agent limits must satisfy max_seconds + 10 < job_timeout < queue retry_after.');
+        }
     }
 }

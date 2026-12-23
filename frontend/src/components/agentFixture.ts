@@ -1,0 +1,93 @@
+import type { AgentRun } from "../types";
+
+export const finishedRun: AgentRun = {
+  id: 4,
+  question: "What does my most recently uploaded document say?",
+  status: "completed",
+  active: false,
+  complete: true,
+  stopped_early: false,
+  answer: "It lists first-day tasks: collect the laptop and access badge.",
+  answer_source: "model",
+  error: null,
+  step_count: 3,
+  model: "qwen2.5:3b",
+  latency_ms: 14200,
+  limits: { max_steps: 5, max_seconds: 120 },
+  created_at: "2026-12-23T10:00:00Z",
+  finished_at: "2026-12-23T10:00:14Z",
+  steps: [
+    {
+      number: 1,
+      type: "tool_call",
+      status: "succeeded",
+      tool: "list_documents",
+      arguments: { status: null, limit: 1 },
+      result: {
+        documents: [
+          {
+            ref: "D1",
+            filename: "onboarding-checklist.md",
+            status: "indexed",
+            uploaded_at: "2026-12-23T09:50:00Z",
+          },
+        ],
+        status: null,
+        limit: 1,
+      },
+      truncated: false,
+      error: null,
+      latency_ms: { model: 2000, execution: 1.5 },
+      created_at: "2026-12-23T10:00:02Z",
+    },
+    {
+      number: 2,
+      type: "tool_call",
+      status: "succeeded",
+      tool: "search_documents",
+      arguments: { query: "summary", document_ref: "D1" },
+      result: { status: "answered", answer: "Collect laptop [1]", sources: [] },
+      truncated: true,
+      error: null,
+      latency_ms: { model: 3000, execution: 6000 },
+      created_at: "2026-12-23T10:00:11Z",
+    },
+    {
+      number: 3,
+      type: "final",
+      status: "accepted",
+      tool: null,
+      arguments: null,
+      result: null,
+      truncated: false,
+      error: null,
+      latency_ms: { model: 3200, execution: null },
+      created_at: "2026-12-23T10:00:14Z",
+    },
+  ],
+};
+
+export const stoppedRun: AgentRun = {
+  ...finishedRun,
+  id: 5,
+  status: "max_steps",
+  complete: false,
+  stopped_early: true,
+  answer:
+    "The agent stopped early (the step limit (5 steps) was reached), so this is not a complete answer.",
+  answer_source: "summary",
+  steps: [
+    {
+      number: 1,
+      type: "tool_call",
+      status: "rejected",
+      tool: "delete_documents",
+      arguments: { all: true },
+      result: null,
+      truncated: false,
+      error: "unknown_tool",
+      latency_ms: { model: 1800, execution: null },
+      created_at: "2026-12-23T10:00:02Z",
+    },
+  ],
+};

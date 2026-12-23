@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   BookOpen,
+  Bot,
   LayoutDashboard,
   Files,
   MessageSquareText,
@@ -27,6 +28,7 @@ const links = [
   ["/documents", "Documents", Files],
   ["/chat", "AI Chat", MessageSquareText],
   ["/conversations", "Conversations", MessagesSquare],
+  ["/agent", "AI Agent", Bot],
   ["/playground", "RAG Playground", FlaskConical],
   ["/analytics", "AI Analytics", ChartNoAxesCombined],
   ["/evaluation", "Evaluation", Gauge],
