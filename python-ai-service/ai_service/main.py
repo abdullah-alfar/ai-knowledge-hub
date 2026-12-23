@@ -9,6 +9,7 @@ from qdrant_client import QdrantClient
 
 from ai_service.chunk_store import QdrantChunkService
 from ai_service.config import Settings
+from ai_service.evaluation_api import evaluation_router
 from ai_service.llm_provider import OllamaLLMProvider
 from ai_service.processing import ProcessingError
 from ai_service.processing_api import router
@@ -76,6 +77,7 @@ def create_app(
 
     app.include_router(router)
     app.include_router(rag_router)
+    app.include_router(evaluation_router(settings))
 
     @app.exception_handler(ProcessingError)
     async def processing_error_handler(request: Request, exc: ProcessingError):

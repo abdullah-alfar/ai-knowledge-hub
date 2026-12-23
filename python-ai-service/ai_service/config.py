@@ -81,6 +81,8 @@ class Settings(BaseSettings):
     rag_top_k: int = Field(default=5, ge=1, le=64)
     rag_min_similarity: float = Field(default=0.7, ge=-1, le=1)
     rag_max_context_tokens: int = Field(default=2000, ge=1, le=32768)
+    # Read-only for the API; benchmark runs are written only by examples/run_benchmark.py.
+    evaluation_runs_directory: str = str(Path(__file__).resolve().parents[1] / "evaluation/runs")
 
     @field_validator(
         "generation_model", "reranker_model", "reranker_revision", "bm25_cache_directory"

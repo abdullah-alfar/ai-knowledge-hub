@@ -19,15 +19,16 @@ and database queue jobs, server-derived retrieval allowlists, and saved chat/sou
 | 4.5 — RAG Pipeline | Budgeted chunk context, versioned grounded prompts, separate Ollama generation, citation validation, previews and standalone examples | Implemented and verified with native Qdrant and CPU Ollama |
 | 4.6 — Laravel and Python Integration | Sanctum API, MariaDB models, private originals, database jobs, internal service authentication, owned-document retrieval and durable chat/source snapshots | Implemented and verified with native MariaDB, Qdrant and CPU Ollama |
 | 4.6.1 — AI Knowledge Hub Dashboard | React/Shadcn dashboard, Laravel-only API access, owned statistics, document lifecycle, cited chat, educational prompt inspection and real analytics | Implemented and verified with native services |
-| 4.7 — Advanced RAG and Evaluation | Further retrieval and evaluation work | Partially implemented: 4.7.1–4.7.2 |
+| 4.7 — Advanced RAG and Evaluation | Further retrieval and evaluation work | Implemented: 4.7.1–4.7.3 |
 | 4.7.1 — Advanced Retrieval | BM25, hybrid RRF, optional CPU cross-encoder, owned Laravel forwarding and Playground inspection | Implemented and verified |
 | 4.7.2 — Query Optimization and Context Compression | Optional validated rewriting, bounded multi-query RRF, extractive compression, owned Laravel integration and Playground inspection | Implemented; see native verification evidence |
+| 4.7.3 — RAG Evaluation and Benchmarking | Versioned fictional corpus and 30 labeled (unreviewed) cases, deterministic retrieval/context/answer/citation metrics, per-case failure stage, CLI runner/compare/LLM-judge, read-only API and dashboard Evaluation page | Implemented; see native verification evidence |
 | 4.8 — Function Calling | Validate and execute model-selected tools | Planned |
 | 4.9 — AI Agents | Introduce bounded multi-step reasoning and tool use | Planned |
 | 4.10 — Security and Multi-tenancy | Enforce tenant isolation and application security | Planned |
 
 The implemented phases deliberately exclude OCR, semantic AI chunking,
-conversation history in LLM prompts, formal evaluation, tools, agents, Redis, advanced
+conversation history in LLM prompts, tools, agents, Redis, advanced
 tenancy/RBAC, and full-stack orchestration. The existing ai-prompt-lab project
 remains separate and untouched.
 
@@ -81,4 +82,14 @@ and extractive sentence compression, using only existing Ollama models and nativ
 services. The original question and source snapshots are preserved; failures are
 visible. The five-mode comparison is a manual experiment, not an evaluation engine.
 See [tests, native measurements and limitations](docs/PHASE_4_7_2_VERIFICATION.md).
+
+Phase 4.7.3 adds offline evaluation. A fixed 15-document fictional corpus (81 chunks,
+dedicated `phase_4_7_3_evaluation` collection) and 30 labeled cases run through the
+unchanged RAG pipeline in eight configurations. Deterministic metrics (precision/
+recall@k, MRR, context recall, string-based answer correctness, abstention, citation
+validity/support, latency, provider tokens) and a deterministic failure stage per
+failed case are saved per run; a separate LLM judge adds labeled estimates. Runs are
+CLI-only; FastAPI and Laravel expose them read-only to a dashboard Evaluation page.
+The labels are not yet human-reviewed and 30 cases cannot establish small differences.
+See [commands, results and limitations](docs/PHASE_4_7_3_VERIFICATION.md).
 No subsequent phase has been implemented.

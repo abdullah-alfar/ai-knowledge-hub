@@ -1932,3 +1932,31 @@ pre {
   bottom: 0;
   border-radius: 0;
 }
+/* Phase 4.7.3 evaluation page */
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+}
+.settings-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  font-size: 12px;
+  margin-top: 12px;
+}
+.settings-list dt {
+  color: var(--muted);
+  text-transform: capitalize;
+}
+.settings-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.settings-list .contents {
+  display: contents;
+}

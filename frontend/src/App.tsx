@@ -10,6 +10,7 @@ const Chat = lazy(() => import("./pages/Chat"));
 const Playground = lazy(() => import("./pages/Playground"));
 const Analytics = lazy(() => import("./pages/Analytics"));
 const Settings = lazy(() => import("./pages/Settings"));
+const Evaluation = lazy(() => import("./pages/Evaluation"));
 function Protected() {
   const auth = useAuth();
   const location = useLocation();
@@ -36,6 +37,7 @@ export default function App() {
             <Route path="conversations" element={<Chat listOnly />} />
             <Route path="playground" element={<Playground />} />
             <Route path="analytics" element={<Analytics />} />
+            <Route path="evaluation" element={<Evaluation />} />
             <Route path="settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>

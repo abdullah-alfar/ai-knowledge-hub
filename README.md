@@ -1,13 +1,65 @@
 # AI Knowledge Hub
 
 A standalone educational project for learning how Laravel and an independent
-Python AI service power a RAG application. **Phases 4.1–4.7.2 are
+Python AI service power a RAG application. **Phases 4.1–4.7.3 are
 implemented:** real Ollama embeddings, Python cosine similarity, in-memory semantic
 search, persistent Qdrant retrieval, file extraction with chunk-level indexing,
 grounded answer generation with source citations, and an authenticated Laravel API
-backed by MariaDB and its database queue, plus a React learning dashboard, BM25/hybrid retrieval, and optional CPU reranking. Qdrant runs directly without Docker.
+backed by MariaDB and its database queue, plus a React learning dashboard, BM25/hybrid retrieval, optional CPU reranking, query optimization/compression and an offline evaluation benchmark. Qdrant runs directly without Docker.
 Later phases remain planned.
 The existing `ai-prompt-lab` project is separate and has not been modified.
+
+## Phase 4.7.3 — RAG evaluation and benchmarking
+
+Measures which retrieval/optimization configuration works best on a **fixed,
+labeled** dataset and, for every failed question, which pipeline stage lost the
+answer. It reuses `RagService.ask()` unchanged: no retrieval, prompting or
+generation code is reimplemented for evaluation. Optimizations stay off by default.
+
+- **Data** (`python-ai-service/evaluation/`, see its README): 15 fictional policy
+  documents → 81 chunks in the dedicated `phase_4_7_3_evaluation` collection, and 30
+  cases across 8 categories. Evidence is a document ID plus a short verbatim quote,
+  resolved to chunk IDs at run time; a quote matching no chunk fails the run loudly.
+  All 30 cases are `reviewed: false` until a human reviews them.
+- **Configurations** (same questions, corpus, models, generation settings, top-k 5,
+  candidate pool 20, cosine threshold −1 and 2000-token context budget): semantic,
+  bm25, hybrid (baseline), hybrid + reranking, + query rewriting, + multi-query,
+  + compression, + all.
+- **Metrics** (`ai_service/evaluation/metrics.py`, pure functions with formulas in
+  docstrings): precision@k, recall@k, MRR, context recall (after compression and
+  budgeting), answer correctness (status + all expected facts, **string matching,
+  not a factual judge**), correct/wrong refusal rates, citation validity and
+  support, median/p95 latency and per-stage timings, provider-reported tokens
+  separate from byte estimates. `null` means "does not apply"; every average
+  reports how many cases it covers.
+- **Failure stage** (`diagnosis.py`), first match wins: `error` → `abstention`
+  (unanswerable answered) → `retrieval` (evidence not in the final top-k) →
+  `context` (retrieved, lost by compression/budget) → `generation`.
+
+```bash
+cd python-ai-service
+# Full run (8 configurations × 30 cases); one unmeasured warm-up per configuration,
+# cold model loads recorded separately. Each case is saved as soon as it finishes.
+HF_HUB_OFFLINE=1 uv run --extra reranking python examples/run_benchmark.py
+# Subset
+uv run --extra reranking python examples/run_benchmark.py --config hybrid --config hybrid_rerank --case direct-001
+uv run python examples/compare_runs.py <run_a> <run_b>   # warns if dataset hashes differ
+uv run python examples/judge_run.py <run_id>              # LLM-judge estimates (biased: same model)
+uv run python examples/report_run.py <run_id>             # Markdown tables from a saved run
+```
+
+Runs are CLI-only. FastAPI exposes read-only `GET /internal/evaluation/runs` and
+`GET /internal/evaluation/runs/{run_id}` (internal API key; strict run-ID pattern
+against path traversal). Laravel proxies them as `GET /api/evaluation/runs[/{runId}]`
+behind Sanctum, with no new tables. The dashboard **Evaluation** page shows run
+settings, the configuration comparison, a quality-vs-latency chart, correct cases
+per category and a filterable list of failures by stage with a case view (question,
+expected/actual answer, ranked chunks, final context, stage timings). It never labels
+a configuration as the winner.
+
+Files to study: `ai_service/evaluation/metrics.py`, `ai_service/evaluation/runner.py`,
+`ai_service/evaluation/diagnosis.py`. Results, limitations and the full commands are in
+[Phase 4.7.3 verification](docs/PHASE_4_7_3_VERIFICATION.md).
 
 ## Phase 4.7.2 — query optimization and context compression
 

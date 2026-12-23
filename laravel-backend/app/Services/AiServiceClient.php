@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\Validator;
 
 class AiServiceClient
 {
+    /** Same strict pattern as the Python service: blocks path traversal before proxying. */
+    public const RUN_ID = '/^[0-9]{8}T[0-9]{6}Z-[0-9a-f]{6}$/';
+
     private function http(bool $index = false): PendingRequest
     {
         $key = config('ai.api_key');
@@ -65,6 +68,32 @@ class AiServiceClient
     public function settings(): array
     {
         return $this->call('GET', '/internal/dashboard');
+    }
+
+    public function evaluationRuns(): array
+    {
+        $result = $this->call('GET', '/internal/evaluation/runs');
+        $this->validate($result, ['runs' => 'present|array', 'runs.*.run_id' => 'required|string|regex:'.self::RUN_ID]);
+
+        return $result;
+    }
+
+    /** Returns null when the AI service has no such run. */
+    public function evaluationRun(string $runId): ?array
+    {
+        if (! preg_match(self::RUN_ID, $runId)) {
+            return null;
+        }
+        $result = $this->call('GET', '/internal/evaluation/runs/'.rawurlencode($runId), missingOk: true);
+        if (isset($result['already_absent'])) {
+            return null;
+        }
+        $this->validate($result, ['run_id' => 'required|string', 'results' => 'present|array', 'aggregates' => 'present|array']);
+        if ($result['run_id'] !== $runId) {
+            throw new AiServiceException('AI service run identifier mismatch.');
+        }
+
+        return $result;
     }
 
     public function index(Document $document): array

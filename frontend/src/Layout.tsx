@@ -8,6 +8,7 @@ import {
   MessagesSquare,
   FlaskConical,
   ChartNoAxesCombined,
+  Gauge,
   Settings,
   PanelLeftClose,
   PanelLeftOpen,
@@ -28,6 +29,7 @@ const links = [
   ["/conversations", "Conversations", MessagesSquare],
   ["/playground", "RAG Playground", FlaskConical],
   ["/analytics", "AI Analytics", ChartNoAxesCombined],
+  ["/evaluation", "Evaluation", Gauge],
   ["/settings", "Settings", Settings],
 ] as const;
 export default function Layout() {
