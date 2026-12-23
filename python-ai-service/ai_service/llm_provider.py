@@ -5,7 +5,7 @@ from time import perf_counter
 import httpx
 
 from ai_service.provider import ProviderError
-from ai_service.rag_schemas import OllamaChatResponse
+from ai_service.rag_schemas import OllamaChatResponse, OllamaToolResponse
 
 
 class GenerationError(ProviderError):
@@ -77,5 +77,56 @@ class OllamaLLMProvider:
                 "ollama_load_duration_ns": result.load_duration,
                 "ollama_prompt_eval_duration_ns": result.prompt_eval_duration,
                 "ollama_eval_duration_ns": result.eval_duration,
+            },
+        }
+
+    def chat_tools(self, messages, tools):
+        """Native Ollama tool calling. Returns raw, still-untrusted tool calls."""
+        settings = self.settings
+        body = {
+            "model": settings.generation_model,
+            "messages": messages,
+            "tools": tools,
+            "stream": False,
+            "options": {
+                "temperature": settings.generation_temperature,
+                "top_p": settings.generation_top_p,
+                "num_predict": settings.generation_max_output_tokens,
+                "num_ctx": settings.generation_context_window,
+                "num_gpu": settings.ollama_num_gpu,
+            },
+        }
+        start = perf_counter()
+        error, status = None, 502
+        try:
+            response = self.client.post(
+                f"{str(settings.ollama_base_url).rstrip('/')}/api/chat",
+                json=body,
+                timeout=settings.generation_timeout_seconds,
+            )
+            response.raise_for_status()
+            result = OllamaToolResponse.model_validate(response.json())
+            requested = settings.generation_model
+            if result.model != requested and result.model != f"{requested}:latest":
+                raise ValueError("Unexpected generation model")
+        except httpx.TimeoutException:
+            error, status = "Ollama tool selection request timed out", 504
+        except httpx.HTTPStatusError as exc:
+            error = f"Ollama tool selection request failed (HTTP {exc.response.status_code})"
+        except httpx.RequestError:
+            error, status = "Cannot reach Ollama generation provider", 503
+        except ValueError:
+            error = "Ollama returned an invalid tool selection response"
+        elapsed = (perf_counter() - start) * 1000
+        if error is not None:
+            raise GenerationError(error, status, elapsed)
+        return {
+            "tool_calls": [call.function.model_dump() for call in result.message.tool_calls or []],
+            "model": result.model,
+            "metrics": {
+                "execution_ms": elapsed,
+                "input_tokens": result.prompt_eval_count,
+                "output_tokens": result.eval_count,
+                "ollama_load_duration_ns": result.load_duration,
             },
         }

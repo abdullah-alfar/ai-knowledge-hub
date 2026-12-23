@@ -34,6 +34,7 @@ from ai_service.search_schemas import (
     SearchInput,
     SearchResult,
 )
+from ai_service.tools_api import router as tools_router
 
 
 def create_app(
@@ -78,6 +79,7 @@ def create_app(
     app.include_router(router)
     app.include_router(rag_router)
     app.include_router(evaluation_router(settings))
+    app.include_router(tools_router)
 
     @app.exception_handler(ProcessingError)
     async def processing_error_handler(request: Request, exc: ProcessingError):

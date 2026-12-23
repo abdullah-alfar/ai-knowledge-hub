@@ -19,6 +19,7 @@ import type { Conversation, Page, Message } from "../types";
 import { Button, Card, Badge } from "../components/ui/primitives";
 import { Heading, Loading, ErrorState, Empty } from "../components/shared";
 import { Sources } from "../components/Sources";
+import { ToolCall } from "../components/ToolCall";
 import DocumentSelector from "../components/DocumentSelector";
 export default function Chat({ listOnly = false }: { listOnly?: boolean }) {
   const { id } = useParams();
@@ -60,6 +61,7 @@ export default function Chat({ listOnly = false }: { listOnly?: boolean }) {
         `/conversations/${conv}/ask`,
         {
           question,
+          tool_routing: true,
           ...(selection === null ? {} : { selected_document_ids: selection }),
         },
       );
@@ -228,6 +230,7 @@ export default function Chat({ listOnly = false }: { listOnly?: boolean }) {
                         <ReactMarkdown>{m.content}</ReactMarkdown>
                       </div>
                       {m.sources?.length > 0 && <Sources sources={m.sources} />}
+                      {m.role === "assistant" && <ToolCall tool={m.tool} />}
                       {m.role === "assistant" && (
                         <div className="message-metrics">
                           <Button

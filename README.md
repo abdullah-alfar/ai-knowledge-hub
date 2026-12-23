@@ -1,13 +1,55 @@
 # AI Knowledge Hub
 
 A standalone educational project for learning how Laravel and an independent
-Python AI service power a RAG application. **Phases 4.1–4.7.3 are
+Python AI service power a RAG application. **Phases 4.1–4.8 are
 implemented:** real Ollama embeddings, Python cosine similarity, in-memory semantic
 search, persistent Qdrant retrieval, file extraction with chunk-level indexing,
 grounded answer generation with source citations, and an authenticated Laravel API
-backed by MariaDB and its database queue, plus a React learning dashboard, BM25/hybrid retrieval, optional CPU reranking, query optimization/compression and an offline evaluation benchmark. Qdrant runs directly without Docker.
+backed by MariaDB and its database queue, plus a React learning dashboard, BM25/hybrid retrieval, optional CPU reranking, query optimization/compression, an offline evaluation benchmark and read-only function calling in chat. Qdrant runs directly without Docker.
 Later phases remain planned.
 The existing `ai-prompt-lab` project is separate and has not been modified.
+
+## Phase 4.8 — Function calling
+
+AI Chat now also answers questions about your document **records** in MariaDB, not
+only their contents. The model only *selects* a tool. Application code validates the
+selection and executes it.
+
+| Tool | Arguments | Executed by |
+| --- | --- | --- |
+| `count_documents` | `status` (optional) | Laravel, Eloquent, signed-in user only |
+| `list_documents` | `status` (optional), `limit` 1–10 (default 5), newest first | Laravel, Eloquent, signed-in user only |
+| `search_documents` | none; the original question is used | existing RAG flow, answer returned unchanged |
+
+The flow: Laravel → Python `POST /tools/select` (native Ollama tool calling with
+`qwen2.5:3b`, validated with Pydantic) → Laravel re-validates the selection against its
+own allowlist and runs it for the Sanctum user → Python `POST /tools/answer` writes the
+answer → Laravel checks that the answer contains the exact count or every filename.
+Otherwise it uses a deterministic template. A missing, unknown or invalid selection is
+never executed and falls back to the normal document search.
+
+The rules shared by both sides are in `contracts/tools.json`, and tests in both
+languages assert they match. Tool details (arguments, result snapshot, rejection reason,
+fallback, latencies) are saved in `messages.tool_call` and shown in an expandable
+**Tool** section under each chat answer.
+
+```bash
+# python-ai-service: restart the service so it serves /tools/*
+uv run python examples/evaluate_tools.py          # 24 labeled cases, real model
+# laravel-backend
+php artisan migrate                               # adds messages.tool_call (nullable)
+```
+
+Tool routing is opt-in per request (`tool_routing: true`). The Chat page sends it,
+while the RAG Playground and the other endpoints keep their RAG-only behavior. Measured
+results: 54 % exact tool accuracy and 87.5 % after fallback on 24 unreviewed cases, with
+about +1.5 s per question on CPU. See
+[commands, results and limitations](docs/PHASE_4_8_VERIFICATION.md).
+
+### Files to study
+- `laravel-backend/app/Services/ChatService.php`: `route()` orchestrates and decides what runs.
+- `laravel-backend/app/Services/Tools/DocumentTools.php`: allowlist, validation, user-scoped execution, verification.
+- `python-ai-service/ai_service/tools.py`: tool schemas, native tool calling, answer verification.
 
 ## Phase 4.7.3 — RAG evaluation and benchmarking
 

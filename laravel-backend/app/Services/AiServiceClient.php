@@ -96,6 +96,32 @@ class AiServiceClient
         return $result;
     }
 
+    /** Returns the model's proposal only; ChatService re-validates it against its own allowlist. */
+    public function selectTool(string $question): array
+    {
+        $result = $this->call('POST', '/tools/select', ['question' => $question]);
+        $this->validate($result, [
+            'status' => 'required|in:selected,rejected', 'tool' => 'present|nullable|string|max:64',
+            'arguments' => 'present|nullable|array', 'reason' => 'present|nullable|string|max:64',
+            'proposed_tool' => 'sometimes|nullable|string|max:64', 'prompt_version' => 'required|string|max:100',
+            'model' => 'required|string|max:200', 'metrics' => 'present|array', 'metrics.execution_ms' => 'nullable|numeric|min:0',
+        ]);
+
+        return $result;
+    }
+
+    public function answerTool(string $question, string $tool, array $result): array
+    {
+        $answer = $this->call('POST', '/tools/answer', ['question' => $question, 'tool' => $tool, 'result' => $result]);
+        $this->validate($answer, [
+            'answer' => 'required|string|max:4000', 'answer_source' => 'required|in:llm,template',
+            'fallback_reason' => 'present|nullable|string|max:64', 'prompt_version' => 'required|string|max:100',
+            'model' => 'present|nullable|string|max:200', 'metrics' => 'present|array', 'metrics.execution_ms' => 'nullable|numeric|min:0',
+        ]);
+
+        return $answer;
+    }
+
     public function index(Document $document): array
     {
         $result = $this->call('POST', '/api/v1/chunks/documents', index: true, document: $document);

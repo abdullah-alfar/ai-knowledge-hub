@@ -14,6 +14,7 @@ class MessageResource extends JsonResource
             'query_optimization' => $this->metrics['optimization'] ?? null,
             'compression' => $this->metrics['compression'] ?? null,
             'inspection' => $this->metrics['inspection'] ?? null,
+            'tool' => $this->tool_call,
             'sources' => $this->whenLoaded('sources'), 'created_at' => $this->created_at];
     }
 }

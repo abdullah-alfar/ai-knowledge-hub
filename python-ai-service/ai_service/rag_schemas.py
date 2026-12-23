@@ -181,3 +181,29 @@ class OllamaChatResponse(BaseModel):
     eval_duration: Counter | None = None
     prompt_eval_count: Counter | None = None
     eval_count: Counter | None = None
+
+
+class ToolFunction(BaseModel):
+    # Name and arguments stay untrusted until validated against the tool allowlist.
+    name: str = Field(strict=True, max_length=200)
+    arguments: JsonValue = None
+
+
+class ToolCall(BaseModel):
+    function: ToolFunction
+
+
+class ToolMessage(BaseModel):
+    role: Literal["assistant"]
+    content: str = ""
+    tool_calls: list[ToolCall] | None = None
+
+
+class OllamaToolResponse(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False)
+    model: str = Field(strict=True, min_length=1)
+    message: ToolMessage
+    done: Literal[True]
+    load_duration: Counter | None = None
+    prompt_eval_count: Counter | None = None
+    eval_count: Counter | None = None

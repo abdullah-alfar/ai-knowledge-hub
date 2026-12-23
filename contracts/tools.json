@@ -1,0 +1,24 @@
+{
+  "version": "document-tools@1.0.0",
+  "description": "Read-only chat tools. Python validates model selections; Laravel re-validates and executes for the authenticated user only. Both test suites assert their definitions equal this file.",
+  "statuses": ["pending", "processing", "indexed", "failed", "deleting", "delete_failed"],
+  "tools": {
+    "count_documents": {
+      "executed_by": "laravel",
+      "arguments": {
+        "status": {"type": "string", "enum_ref": "statuses", "required": false}
+      }
+    },
+    "list_documents": {
+      "executed_by": "laravel",
+      "arguments": {
+        "status": {"type": "string", "enum_ref": "statuses", "required": false},
+        "limit": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5, "required": false}
+      }
+    },
+    "search_documents": {
+      "executed_by": "rag",
+      "arguments": {}
+    }
+  }
+}

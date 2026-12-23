@@ -1,0 +1,28 @@
+{
+    "users": {
+        "rows": 22,
+        "sha256": "4f90f66f84de9a15638c7abe4b3756f6ff406cf140eb1c33c60cf0dda0c3031c"
+    },
+    "documents": {
+        "rows": 6,
+        "sha256": "57696edb3775343faca929e3dd0a09a7c18e3c796f82a9e80a17652efb63241c"
+    },
+    "conversations": {
+        "rows": 36,
+        "sha256": "2a069a70d2f6a1d2aeb83bcd1151e5cc9392662e3a75db43eaab5bd50adea457"
+    },
+    "messages": {
+        "rows": 68,
+        "sha256": "7f0eb8971bdbd7fcd4f5206ea60cdc9f883c5c2106394e4d718e8f15b8df9402"
+    },
+    "message_sources": {
+        "rows": 21,
+        "sha256": "8158430a2a8f2436bcb9c826a9e6efb9649e956cc83736947828c31b1e0b4521"
+    },
+    "_isolated_user_23": {
+        "documents": 5,
+        "conversations": 1,
+        "messages": 24,
+        "messages_with_tool_call_outside_user_23": 0
+    }
+}

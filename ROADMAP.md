@@ -23,7 +23,7 @@ and database queue jobs, server-derived retrieval allowlists, and saved chat/sou
 | 4.7.1 — Advanced Retrieval | BM25, hybrid RRF, optional CPU cross-encoder, owned Laravel forwarding and Playground inspection | Implemented and verified |
 | 4.7.2 — Query Optimization and Context Compression | Optional validated rewriting, bounded multi-query RRF, extractive compression, owned Laravel integration and Playground inspection | Implemented; see native verification evidence |
 | 4.7.3 — RAG Evaluation and Benchmarking | Versioned fictional corpus and 30 labeled (unreviewed) cases, deterministic retrieval/context/answer/citation metrics, per-case failure stage, CLI runner/compare/LLM-judge, read-only API and dashboard Evaluation page | Implemented; see native verification evidence |
-| 4.8 — Function Calling | Validate and execute model-selected tools | Planned |
+| 4.8 — Function Calling | Native Ollama tool selection validated in Python and Laravel; read-only count/list (Eloquent, Sanctum user only) and search (unchanged RAG); verified answers with template fallback; tool details on messages and in chat; 24-case selection evaluation | Implemented; see native verification evidence |
 | 4.9 — AI Agents | Introduce bounded multi-step reasoning and tool use | Planned |
 | 4.10 — Security and Multi-tenancy | Enforce tenant isolation and application security | Planned |
 
@@ -61,7 +61,7 @@ A real PDF upload, MariaDB worker, four Qdrant chunks, cited Ollama answer,
 two-user isolation, and deletion with preserved source history were verified.
 Original Qdrant collection hashes remain unchanged. See
 [Phase 4.6 evidence](docs/PHASE_4_6_VERIFICATION.md) and the
-[Laravel API guide](docs/LARAVEL_API_GUIDE.md). Remaining Phase 4.7 features and Phases 4.8–4.10 remain planned.
+[Laravel API guide](docs/LARAVEL_API_GUIDE.md). Phases 4.9–4.10 remain planned.
 
 Phase 4.6.1 adds the pnpm-managed React dashboard, validated per-request generation
 controls, document selection, authenticated statistics and safe read-only service
@@ -92,4 +92,12 @@ failed case are saved per run; a separate LLM judge adds labeled estimates. Runs
 CLI-only; FastAPI and Laravel expose them read-only to a dashboard Evaluation page.
 The labels are not yet human-reviewed and 30 cases cannot establish small differences.
 See [commands, results and limitations](docs/PHASE_4_7_3_VERIFICATION.md).
+Phase 4.8 adds read-only function calling to AI Chat. `qwen2.5:3b` selects one of
+`count_documents`, `list_documents` or `search_documents` through native Ollama tool calling.
+Python validates the selection, then Laravel re-validates it against its own allowlist
+and runs it for the Sanctum user only. Count and list answers must contain the exact
+count or filenames, otherwise a template is used. Rejected selections fall back to
+document search. On 24 unreviewed cases, exact tool accuracy was 54 % (87.5 % after
+fallback), adding about 1.5 s per question on CPU.
+See [commands, results and limitations](docs/PHASE_4_8_VERIFICATION.md).
 No subsequent phase has been implemented.

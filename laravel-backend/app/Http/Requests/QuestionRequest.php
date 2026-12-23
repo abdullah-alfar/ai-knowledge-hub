@@ -41,6 +41,8 @@ class QuestionRequest extends FormRequest
             'compression_target_ratio' => 'sometimes|numeric|gt:0|lte:1',
             'compression_min_sentences' => 'sometimes|integer|between:1,32',
             'reranking_enabled' => 'sometimes|boolean',
+            // Opt-in so RAG Playground and existing API clients keep their RAG-only behavior.
+            'tool_routing' => 'sometimes|boolean',
             'question' => 'required|string|max:4000', 'top_k' => 'sometimes|integer|min:1|max:64',
             'min_similarity' => 'sometimes|numeric|between:-1,1', 'max_context_tokens' => 'sometimes|integer|min:1|max:32768',
             'filters' => 'sometimes|array:department,category', 'filters.department' => 'sometimes|nullable|string|max:200',

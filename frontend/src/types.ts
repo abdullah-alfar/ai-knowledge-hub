@@ -52,7 +52,33 @@ export type Message = {
   model: string | null;
   metrics: Metrics | null;
   sources: Source[];
+  tool?: ToolCall | null;
   created_at: string;
+};
+export type ToolDocument = {
+  filename: string;
+  status: string;
+  created_at: string;
+};
+export type ToolCall = {
+  version: string;
+  status: "executed" | "rejected";
+  tool: "count_documents" | "list_documents" | "search_documents" | null;
+  arguments: Record<string, string | number | null> | null;
+  proposed_tool: string | null;
+  rejection_reason: string | null;
+  result:
+    | { count: number; status: string | null }
+    | { documents: ToolDocument[]; status: string | null; limit: number }
+    | null;
+  answer_source: "llm" | "template" | "rag" | null;
+  fallback_reason: string | null;
+  fallback_tool: string | null;
+  latency_ms: {
+    selection: number | null;
+    execution: number | null;
+    answering: number | null;
+  } | null;
 };
 export type Dashboard = {
   documents: {

@@ -16,7 +16,7 @@ class Message extends Model
 
     protected function casts(): array
     {
-        return ['role' => MessageRole::class, 'metrics' => 'array'];
+        return ['role' => MessageRole::class, 'metrics' => 'array', 'tool_call' => 'array'];
     }
 
     public function conversation(): BelongsTo
